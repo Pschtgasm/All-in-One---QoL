@@ -333,6 +333,13 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> QuickEnabled;
         public static ConfigEntry<string> QuickAddress;
         public static ConfigEntry<string> QuickName;
+        // ---------- 28 Skill-Boni ----------
+        internal const string SkillBonusSection = "28 - Skill-Boni";
+        public static ConfigEntry<bool> SkillBonusEnabled;
+        public static ConfigEntry<bool> BonusJump;
+        public static ConfigEntry<bool> BonusPickaxe;
+        public static ConfigEntry<KeyboardShortcut> BonusExplosionKey;
+        public static readonly Stored<bool> BonusExplosionOn = new Stored<bool>("SkillBoni.Explosion", true);
         public static ConfigEntry<string> QuickPassword;
 
         // ---------- Hilfen ----------
@@ -828,6 +835,13 @@ namespace Pscht_QoL
                 D("Name auf dem Knopf, z.B. Team Pscht. Leer = die Adresse wird angezeigt.", "–"));
             QuickPassword = c.Bind(s, "Server: Passwort", "",
                 D("Freiwillig: Passwort des Servers. Dann wird es beim Verbinden über den Knopf automatisch eingegeben. Leer = Valheim fragt wie gewohnt. Achtung: steht als lesbarer Text in dieser Datei, also die Datei nicht weitergeben.", "Passwort jedes Mal eintippen"));
+
+            // ---------- 28 Skill-Boni ----------
+            s = SkillBonusSection;
+            SkillBonusEnabled = c.Bind(s, "Aktiv", true, D("Alle Skill-Boni ein/aus. Jeder Skill hat unten seinen eigenen Schalter. Die Boni kommen zusätzlich zu dem, was der Skill in Valheim sowieso bringt.", "keine Extras"));
+            BonusJump = c.Bind(s, "Springen", true, D("Extras für Springen. Ab 25: 10 % weniger Fallschaden. Ab 50: Doppelsprung (in der Luft nochmal springen). Ab 75: Fallschaden erst ab 4 m mehr Höhe. Ab 100: Doppelsprung kostet keine Ausdauer.", "keine Extras"));
+            BonusPickaxe = c.Bind(s, "Spitzhacken", true, D("Extras für Spitzhacken (Erz und Gestein abbauen). Ab 25: 10 % Chance auf extra Erz. Ab 50: 5 % Chance, dass ein Schlag 3 m vom Vorkommen wegsprengt. Ab 75: Explosion 5 m und 25 % Chance auf extra Erz. Ab 100: Explosion bei 10 % der Schläge und doppeltes Erz. Die Explosion trifft nur das Vorkommen, das du gerade abbaust.", "keine Extras"));
+            BonusExplosionKey = c.Bind(s, "Spitzhacken: Taste Explosion an/aus", new KeyboardShortcut(KeyCode.T, KeyCode.LeftControl), D("Schaltet die Explosion beim Abbauen an oder aus (z.B. in der Nähe der Basis).", "–"));
 
         }
 

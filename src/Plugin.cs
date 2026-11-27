@@ -121,6 +121,8 @@ namespace Pscht_QoL
             catch (Exception e) { Logger.LogWarning("Favoriten: " + e.Message); }
             try { CustomSkills.Tick(); }
             catch (Exception e) { Logger.LogWarning("Skills: " + e.Message); }
+            try { SkillBonus.HandleInput(); }
+            catch (Exception e) { Logger.LogWarning("Skill-Boni: " + e.Message); }
         }
 
         private void OnGUI()
