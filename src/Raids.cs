@@ -27,15 +27,17 @@ namespace Pscht_QoL
             try
             {
                 var names = new List<string>();
+                var other = new List<string>();
                 foreach (var ev in __instance.m_events)
                 {
                     if (ev == null || string.IsNullOrEmpty(ev.m_name)) continue;
-                    if (!ev.m_random && ev.m_standaloneInterval <= 0f) continue;   // z.B. Hildir-Ereignisse: keine echten Überfälle
+                    if (!ev.m_random && ev.m_standaloneInterval <= 0f) { other.Add(ev.m_name); continue; }   // z.B. Hildir-Ereignisse: keine echten Überfälle
                     names.Add(ev.m_name);
                     if (!Cfg.Raids.ContainsKey(ev.m_name) && Plugin.Instance != null)
                         Cfg.RaidEntry(Plugin.Instance.Config, ev.m_name, ev.m_name);
                 }
                 Plugin.LogInfo("Überfälle im Spiel: " + string.Join(", ", names));
+                if (other.Count > 0) Plugin.LogInfo("Andere Ereignisse (keine zufälligen Überfälle): " + string.Join(", ", other));
                 var off = names.Where(n => !Raids.Allowed(n)).ToList();
                 if (off.Count > 0) Plugin.LogInfo("Überfälle abgeschaltet: " + string.Join(", ", off));
             }
