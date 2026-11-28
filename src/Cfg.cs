@@ -339,6 +339,31 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> BonusJump;
         public static ConfigEntry<bool> BonusPickaxe;
         public static ConfigEntry<KeyboardShortcut> BonusExplosionKey;
+        // ---------- 29 Überfälle ----------
+        internal const string RaidSection = "29 - Überfälle";
+        public static ConfigEntry<bool> RaidsEnabled;
+        public static readonly Dictionary<string, ConfigEntry<bool>> Raids = new Dictionary<string, ConfigEntry<bool>>();
+        /// <summary>Bekannte Vanilla-Überfälle: interner Name, Anzeige.</summary>
+        private static readonly string[][] RaidNames =
+        {
+            new[] { "army_eikthyr", "Wildschweine und Hirsche" }, new[] { "army_theelder", "Greydwarfs" },
+            new[] { "foresttrolls", "Trolle" }, new[] { "skeletons", "Skelette" },
+            new[] { "blobs", "Schleimbatzen" }, new[] { "army_bonemass", "Draugr" },
+            new[] { "wolves", "Wölfe" }, new[] { "army_moder", "Drakes" },
+            new[] { "bats", "Fledermäuse" }, new[] { "surtlings", "Surtlinge" },
+            new[] { "army_goblin", "Fulinge" }, new[] { "army_gjall", "Gjall und Ticks" },
+            new[] { "army_seekers", "Sucher" }, new[] { "army_charred", "Verkohlte" },
+        };
+
+        /// <summary>Schalter für einen Überfall (auch für unbekannte aus anderen Mods/Updates, beim Start nachgetragen).</summary>
+        internal static ConfigEntry<bool> RaidEntry(ConfigFile c, string name, string label)
+        {
+            if (Raids.TryGetValue(name, out var e)) return e;
+            e = c.Bind(RaidSection, "Überfall: " + label + " (" + name + ")", true, D("An = dieser Überfall kann wie gewohnt kommen. Aus = er kommt nie.", "kann kommen"));
+            Raids[name] = e;
+            return e;
+        }
+
         public static readonly Stored<bool> BonusExplosionOn = new Stored<bool>("SkillBoni.Explosion", true);
         public static ConfigEntry<string> QuickPassword;
 
@@ -842,6 +867,10 @@ namespace Pscht_QoL
             BonusJump = c.Bind(s, "Springen", true, D("Extras für Springen. Ab 25: 10 % weniger Fallschaden. Ab 50: Doppelsprung (in der Luft nochmal springen). Ab 75: Fallschaden erst ab 4 m mehr Höhe. Ab 100: Doppelsprung kostet keine Ausdauer.", "keine Extras"));
             BonusPickaxe = c.Bind(s, "Spitzhacken", true, D("Extras für Spitzhacken (Erz und Gestein abbauen). Ab 25: 10 % Chance auf extra Erz. Ab 50: 5 % Chance, dass ein Schlag 3 m vom Vorkommen wegsprengt. Ab 75: Explosion 5 m und 25 % Chance auf extra Erz. Ab 100: Explosion bei 10 % der Schläge und doppeltes Erz. Die Explosion trifft nur das Vorkommen, das du gerade abbaust.", "keine Extras"));
             BonusExplosionKey = c.Bind(s, "Spitzhacken: Taste Explosion an/aus", new KeyboardShortcut(KeyCode.T, KeyCode.LeftControl), D("Schaltet die Explosion beim Abbauen an oder aus (z.B. in der Nähe der Basis).", "–"));
+
+            // ---------- 29 Überfälle ----------
+            RaidsEnabled = c.Bind(RaidSection, "Alle Überfälle", true, D("Hauptschalter für alle Überfälle. Aus = es kommen nie Überfälle. An = die Schalter unten entscheiden, welche Überfälle kommen dürfen. Überfälle startet der Server, der Mod muss also auch dort liegen.", "Überfälle kommen wie gewohnt"));
+            foreach (var rn in RaidNames) RaidEntry(c, rn[0], rn[1]);
 
         }
 
