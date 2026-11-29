@@ -338,6 +338,10 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> SkillBonusEnabled;
         public static ConfigEntry<bool> BonusJump;
         public static ConfigEntry<bool> BonusPickaxe;
+        public static ConfigEntry<bool> BonusRun;
+        public static ConfigEntry<bool> BonusSwim;
+        public static ConfigEntry<bool> BonusSneak;
+        public static ConfigEntry<bool> BonusRide;
         public static ConfigEntry<KeyboardShortcut> BonusExplosionKey;
         // ---------- 29 Überfälle ----------
         internal const string RaidSection = "29 - Überfälle";
@@ -870,6 +874,10 @@ namespace Pscht_QoL
             SkillBonusEnabled = c.Bind(s, "Aktiv", true, D("Alle Skill-Boni ein/aus. Jeder Skill hat unten seinen eigenen Schalter. Die Boni kommen zusätzlich zu dem, was der Skill in Valheim sowieso bringt.", "keine Extras"));
             BonusJump = c.Bind(s, "Springen", true, D("Extras für Springen. Ab 25: 10 % weniger Fallschaden. Ab 50: Doppelsprung (in der Luft nochmal springen). Ab 75: Fallschaden erst ab 4 m mehr Höhe. Ab 100: Doppelsprung kostet keine Ausdauer.", "keine Extras"));
             BonusPickaxe = c.Bind(s, "Spitzhacken", true, D("Extras für Spitzhacken (Erz und Gestein abbauen). Ab 25: 10 % Chance auf extra Erz. Ab 50: 5 % Chance, dass ein Schlag 3 m vom Vorkommen wegsprengt. Ab 75: Explosion 5 m und 25 % Chance auf extra Erz. Ab 100: Explosion bei 10 % der Schläge und doppeltes Erz. Die Explosion trifft nur das Vorkommen, das du gerade abbaust.", "keine Extras"));
+            BonusRun = c.Bind(s, "Laufen", true, D("Extras für Laufen. Ab 25: beim Sprinten 5 % schneller. Ab 50: Sprinten kostet 15 % weniger Ausdauer. Ab 75: beim Sprinten 10 % schneller. Ab 100: Sprinten kostet 30 % weniger Ausdauer.", "keine Extras"));
+            BonusSwim = c.Bind(s, "Schwimmen", true, D("Extras für Schwimmen. Ab 25: 10 % schneller im Wasser. Ab 50: Schwimmen kostet 25 % weniger Ausdauer. Ab 75: Ausdauer erholt sich, wenn du im Wasser treibst (nicht schwimmst). Ab 100: kein Ertrinken mehr.", "keine Extras"));
+            BonusSneak = c.Bind(s, "Schleichen", true, D("Extras für Schleichen. Ab 25: Schleichen 10 % schneller. Ab 50: Gegner bemerken dich später. Ab 75: Angriffe aus dem Versteck machen 50 % mehr Schaden. Ab 100: Schleichen kostet keine Ausdauer.", "keine Extras"));
+            BonusRide = c.Bind(s, "Reiten", true, D("Extras für Reiten. Ab 25: Reittier 5 % schneller. Ab 50: Reittier nimmt 20 % weniger Schaden, solange du reitest. Ab 75: Reittier verbraucht 25 % weniger Ausdauer. Ab 100: Reittier 15 % schneller.", "keine Extras"));
             BonusExplosionKey = c.Bind(s, "Spitzhacken: Taste Explosion an/aus", new KeyboardShortcut(KeyCode.T, KeyCode.LeftControl), D("Schaltet die Explosion beim Abbauen an oder aus (z.B. in der Nähe der Basis).", "–"));
 
             // ---------- 29 Überfälle ----------
