@@ -13,8 +13,9 @@ namespace Pscht_QoL
     {
         internal static bool Allowed(string name)
         {
-            if (!Cfg.RaidsEnabled.Value) return false;
-            return name == null || !Cfg.Raids.TryGetValue(name, out var e) || e.Value;
+            // Nur Überfälle mit Schalter: Boss-Ereignisse, Fimbulwinter und Hildir-Quest bleiben immer erlaubt
+            if (name == null || !Cfg.Raids.TryGetValue(name, out var e)) return true;
+            return Cfg.RaidsEnabled.Value && e.Value;
         }
     }
 
@@ -37,6 +38,7 @@ namespace Pscht_QoL
                 foreach (var ev in __instance.m_events)
                 {
                     if (ev == null || string.IsNullOrEmpty(ev.m_name)) continue;
+                    if (ev.m_name.StartsWith("hildirboss")) { other.Add(ev.m_name); continue; }   // Hildirs Schwestern (Quest), kein Überfall
                     if (!ev.m_random && ev.m_standaloneInterval <= 0f) { other.Add(ev.m_name); continue; }   // z.B. Hildir-Ereignisse: keine echten Überfälle
                     names.Add(ev.m_name);
                     if (!Cfg.Raids.ContainsKey(ev.m_name) && Plugin.Instance != null)

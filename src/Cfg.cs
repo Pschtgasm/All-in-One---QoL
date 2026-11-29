@@ -355,6 +355,8 @@ namespace Pscht_QoL
             new[] { "ghosts", "Geister" }, new[] { "bats", "Fledermäuse" },
             new[] { "army_gjall", "Gjall und Ticks" }, new[] { "army_seekers", "Sucher" },
             new[] { "army_charred", "Verkohlte" }, new[] { "army_charredspawners", "Monumente der Qual" },
+            new[] { "army_elakingar", "Elakingar" }, new[] { "army_jotuns", "Jotunen" },
+            new[] { "gemgoblin", "Gem-Goblin" },
         };
 
         /// <summary>Schalter für einen Überfall (auch für unbekannte aus anderen Mods/Updates, beim Start nachgetragen).</summary>
