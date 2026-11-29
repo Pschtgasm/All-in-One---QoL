@@ -342,6 +342,11 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> BonusSwim;
         public static ConfigEntry<bool> BonusSneak;
         public static ConfigEntry<bool> BonusRide;
+        public static ConfigEntry<bool> BonusWood;
+        public static ConfigEntry<bool> BonusFish;
+        public static ConfigEntry<bool> BonusCook;
+        public static ConfigEntry<bool> BonusFarm;
+        public static ConfigEntry<bool> BonusCraft;
         public static ConfigEntry<KeyboardShortcut> BonusExplosionKey;
         // ---------- 29 Überfälle ----------
         internal const string RaidSection = "29 - Überfälle";
@@ -878,6 +883,11 @@ namespace Pscht_QoL
             BonusSwim = c.Bind(s, "Schwimmen", true, D("Extras für Schwimmen. Ab 25: 10 % schneller im Wasser. Ab 50: Schwimmen kostet 25 % weniger Ausdauer. Ab 75: Ausdauer erholt sich, wenn du im Wasser treibst (nicht schwimmst). Ab 100: kein Ertrinken mehr.", "keine Extras"));
             BonusSneak = c.Bind(s, "Schleichen", true, D("Extras für Schleichen. Ab 25: Schleichen 10 % schneller. Ab 50: Gegner bemerken dich später. Ab 75: Angriffe aus dem Versteck machen 50 % mehr Schaden. Ab 100: Schleichen kostet keine Ausdauer.", "keine Extras"));
             BonusRide = c.Bind(s, "Reiten", true, D("Extras für Reiten. Ab 25: Reittier 5 % schneller. Ab 50: Reittier nimmt 20 % weniger Schaden, solange du reitest. Ab 75: Reittier verbraucht 25 % weniger Ausdauer. Ab 100: Reittier 15 % schneller.", "keine Extras"));
+            BonusWood = c.Bind(s, "Holzfällen", true, D("Extras für Holzfällen. Ab 25: 10 % Chance auf extra Holz. Ab 50: Schläge auf Bäume und Stämme machen 25 % mehr Schaden. Ab 75: Umfallende Bäume und rollende Stämme verletzen dich nicht. Ab 100: 10 % Chance, dass ein Baum mit einem Schlag fällt.", "keine Extras"));
+            BonusFish = c.Bind(s, "Angeln", true, D("Extras für Angeln. Ab 25: Schnur 25 % schneller einholen. Ab 50: Die Schnur reißt seltener. Ab 75: 20 % Chance auf einen zweiten Fisch. Ab 100: Nach einem Fang bekommst du den Köder zurück.", "keine Extras"));
+            BonusCook = c.Bind(s, "Kochen", true, D("Extras für Kochen. Ab 25: Gegessenes Essen wirkt 5 % länger. Ab 50: 10 % Chance auf eine Portion mehr an Kochstationen (Bratspieß, Ofen, Grill). Ab 75: Essen wirkt 10 % länger. Ab 100: Essen wirkt 20 % länger und 20 % Chance auf eine Portion mehr.", "keine Extras"));
+            BonusFarm = c.Bind(s, "Landwirtschaft", true, D("Extras für Landwirtschaft. Ab 25: 10 % Chance auf extra Ernte. Ab 50: Pflanzen mit dem Kultivator kostet 50 % weniger Ausdauer. Ab 75: 25 % Chance auf extra Ernte. Ab 100: 50 % Chance auf extra Ernte.", "keine Extras"));
+            BonusCraft = c.Bind(s, "Handwerk", true, D("Extras für Handwerk. Beim Herstellen und Aufwerten bekommst du jede Zutat mit etwas Glück zurück. Chance je Zutat: ab 25: 5 %, ab 50: 10 %, ab 75: 15 %, ab 100: 25 %.", "keine Extras"));
             BonusExplosionKey = c.Bind(s, "Spitzhacken: Taste Explosion an/aus", new KeyboardShortcut(KeyCode.T, KeyCode.LeftControl), D("Schaltet die Explosion beim Abbauen an oder aus (z.B. in der Nähe der Basis).", "–"));
 
             // ---------- 29 Überfälle ----------

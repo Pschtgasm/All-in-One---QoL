@@ -164,8 +164,10 @@ namespace Pscht_QoL
             try
             {
                 var hit = SkillBonus.CurrentMineHit;
-                if (hit == null || __result == null || __result.Count == 0 || !SkillBonus.PickOn || hit.m_skill != Skills.SkillType.Pickaxes) return;
-                float chance = SkillBonus.ExtraOreChance(hit.m_skillLevel);
+                if (hit == null || __result == null || __result.Count == 0) return;
+                float chance = 0f;
+                if (hit.m_skill == Skills.SkillType.Pickaxes && SkillBonus.PickOn) chance = SkillBonus.ExtraOreChance(hit.m_skillLevel);
+                else if (hit.m_skill == Skills.SkillType.WoodCutting && SkillBonusGather.WoodOn) chance = hit.m_skillLevel >= 25f ? 0.10f : 0f;   // m_skillLevel = Holzfällen (beim Schlagen gesetzt)
                 if (chance <= 0f) return;
                 int n = __result.Count;
                 for (int i = 0; i < n; i++)
