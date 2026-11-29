@@ -350,9 +350,8 @@ namespace Pscht_QoL
             new[] { "foresttrolls", "Trolle" }, new[] { "skeletons", "Skelette" },
             new[] { "blobs", "Schleimbatzen" }, new[] { "army_bonemass", "Draugr" },
             new[] { "wolves", "Wölfe" }, new[] { "army_moder", "Drakes" },
-            new[] { "bats", "Fledermäuse" }, new[] { "surtlings", "Surtlinge" },
-            new[] { "army_goblin", "Fulinge" }, new[] { "army_gjall", "Gjall und Ticks" },
-            new[] { "army_seekers", "Sucher" }, new[] { "army_charred", "Verkohlte" },
+            new[] { "surtlings", "Surtlinge" },
+            new[] { "army_goblin", "Fulinge" },
             new[] { "ghosts", "Geister" },
         };
 
