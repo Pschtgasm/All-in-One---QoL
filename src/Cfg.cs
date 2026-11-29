@@ -346,13 +346,15 @@ namespace Pscht_QoL
         /// <summary>Bekannte Vanilla-Überfälle: interner Name, Anzeige.</summary>
         private static readonly string[][] RaidNames =
         {
-            new[] { "army_eikthyr", "Wildschweine und Hirsche" }, new[] { "army_theelder", "Greydwarfs" },
+            new[] { "army_eikthyr", "Wildschweine und Necks" }, new[] { "army_theelder", "Greydwarfs" },
             new[] { "foresttrolls", "Trolle" }, new[] { "skeletons", "Skelette" },
             new[] { "blobs", "Schleimbatzen" }, new[] { "army_bonemass", "Draugr" },
             new[] { "wolves", "Wölfe" }, new[] { "army_moder", "Drakes" },
             new[] { "surtlings", "Surtlinge" },
             new[] { "army_goblin", "Fulinge" },
-            new[] { "ghosts", "Geister" },
+            new[] { "ghosts", "Geister" }, new[] { "bats", "Fledermäuse" },
+            new[] { "army_gjall", "Gjall und Ticks" }, new[] { "army_seekers", "Sucher" },
+            new[] { "army_charred", "Verkohlte" }, new[] { "army_charredspawners", "Monumente der Qual" },
         };
 
         /// <summary>Schalter für einen Überfall (auch für unbekannte aus anderen Mods/Updates, beim Start nachgetragen).</summary>

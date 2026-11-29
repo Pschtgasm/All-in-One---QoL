@@ -22,8 +22,14 @@ namespace Pscht_QoL
     [HarmonyPatch(typeof(RandEventSystem), "Awake")]
     internal static class RandEventSystem_Awake_Raids
     {
-        private static void Postfix(RandEventSystem __instance)
+        private static void Postfix(RandEventSystem __instance) => Scan(__instance);
+
+        private static string _last;
+
+        /// <summary>Alle Ereignisse ansehen, unbekannten Überfällen einen Schalter geben, Liste ins Log (nur wenn sie sich geändert hat).</summary>
+        internal static void Scan(RandEventSystem __instance)
         {
+            if (__instance == null) return;
             try
             {
                 var names = new List<string>();
@@ -36,6 +42,9 @@ namespace Pscht_QoL
                     if (!Cfg.Raids.ContainsKey(ev.m_name) && Plugin.Instance != null)
                         Cfg.RaidEntry(Plugin.Instance.Config, ev.m_name, ev.m_name);
                 }
+                string key = string.Join(",", names) + "|" + string.Join(",", other);
+                if (key == _last) return;
+                _last = key;
                 Plugin.LogInfo("Überfälle im Spiel: " + string.Join(", ", names));
                 if (other.Count > 0) Plugin.LogInfo("Andere Ereignisse (keine zufälligen Überfälle): " + string.Join(", ", other));
                 var off = names.Where(n => !Raids.Allowed(n)).ToList();
@@ -43,6 +52,13 @@ namespace Pscht_QoL
             }
             catch (Exception e) { Plugin.LogWarn("Überfälle: " + e.Message); }
         }
+    }
+
+    /// <summary>Nach dem Einloggen nochmal nachsehen: neuere Überfälle lädt Valheim erst später nach.</summary>
+    [HarmonyPatch(typeof(Player), nameof(Player.OnSpawned))]
+    internal static class Player_OnSpawned_Raids
+    {
+        private static void Postfix() { try { RandEventSystem_Awake_Raids.Scan(RandEventSystem.instance); } catch (Exception e) { Plugin.LogWarn("Überfälle: " + e.Message); } }
     }
 
     /// <summary>Abgeschaltete Überfälle gar nicht erst zur Auswahl stellen (dann kann ein anderer kommen).</summary>
