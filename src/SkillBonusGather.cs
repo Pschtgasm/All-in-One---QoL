@@ -244,6 +244,8 @@ namespace Pscht_QoL
             {
                 if (!__state) return;
                 Util.Call(__instance, "Drop", __instance.m_itemPrefab, 1, 1);
+                var name = __instance.m_itemPrefab.GetComponent<ItemDrop>()?.m_itemData?.m_shared?.m_name;
+                Player.m_localPlayer?.Message(MessageHud.MessageType.TopLeft, L.T("Extra Ernte: ", "Extra harvest: ") + (name != null ? Localization.instance.Localize(name) : __instance.m_itemPrefab.name));
             }
             catch (Exception e) { Plugin.LogWarn("Ernte-Bonus: " + e.Message); }
         }
