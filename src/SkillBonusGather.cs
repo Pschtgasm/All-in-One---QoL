@@ -303,3 +303,29 @@ namespace Pscht_QoL
         }
     }
 }
+
+namespace Pscht_QoL
+{
+    /// <summary>Kochen: im Tooltip von Essen die längere Dauer durch den Kochen-Bonus zeigen.</summary>
+    [HarmonyLib.HarmonyPatch(typeof(ItemDrop.ItemData), nameof(ItemDrop.ItemData.GetTooltip),
+        new System.Type[] { typeof(ItemDrop.ItemData), typeof(int), typeof(bool), typeof(float), typeof(int), typeof(bool) })]
+    internal static class ItemData_GetTooltip_Food
+    {
+        private static void Postfix(ItemDrop.ItemData item, ref string __result)
+        {
+            try
+            {
+                if (!SkillBonusGather.CookOn || item?.m_shared == null || item.m_shared.m_foodBurnTime <= 0f) return;
+                if (item.m_shared.m_food <= 0f && item.m_shared.m_foodStamina <= 0f && item.m_shared.m_foodEitr <= 0f) return;
+                float lvl = SkillBonusGather.Lvl(Skills.SkillType.Cooking);
+                float slow = SkillBonusGather.FoodSlow(lvl);
+                if (slow <= 1f) return;
+                int secs = UnityEngine.Mathf.RoundToInt(item.m_shared.m_foodBurnTime * slow);
+                string dur = secs >= 60 ? (secs / 60) + "m " + (secs % 60) + "s" : secs + "s";
+                int pct = UnityEngine.Mathf.RoundToInt((slow - 1f) * 100f);
+                __result += "\n" + L.T("Mit Kochen-Bonus (+", "With cooking bonus (+") + pct + " %): <color=orange>" + dur + "</color>";
+            }
+            catch (System.Exception e) { Plugin.LogWarn("Essen-Tooltip: " + e.Message); }
+        }
+    }
+}
