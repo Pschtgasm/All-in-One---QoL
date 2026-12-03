@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- New icon (Team Pscht, Pscht QoL).
+
 ## 1.2.0
 - Trophies: one drop chance for all monsters, Vanilla or 0–100 % (default Vanilla).
 - Death tweaks: skill loss factor, keep equipped gear (default on), optionally keep hotbar (also the 2nd hotbar), food (also the food slots) or the whole inventory (no tombstone).
