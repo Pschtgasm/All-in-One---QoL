@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
@@ -21,6 +22,28 @@ namespace Pscht_QoL
 
         internal const float ParryWindow = 0.4f;       // Vanilla 0.25
         internal static float LastParry = -100f;
+
+        // ---------- Kritische Treffer: Schadenszahl dick und rot ----------
+        private static readonly List<KeyValuePair<Vector3, float>> _crits = new List<KeyValuePair<Vector3, float>>();
+
+        /// <summary>Treffpunkt merken; die Schadenszahl kommt dort (auch über den Server) etwas später an.</summary>
+        internal static void MarkCrit(Vector3 point)
+        {
+            _crits.RemoveAll(k => Time.time - k.Value > 2f);
+            _crits.Add(new KeyValuePair<Vector3, float>(point, Time.time));
+        }
+
+        /// <summary>Gehört diese Schadenszahl zu einem kritischen Treffer? (Treffer wird dabei verbraucht.)</summary>
+        internal static bool TakeCrit(Vector3 pos)
+        {
+            for (int i = 0; i < _crits.Count; i++)
+            {
+                if (Time.time - _crits[i].Value > 2f || (_crits[i].Key - pos).sqrMagnitude > 0.01f) continue;
+                _crits.RemoveAt(i);
+                return true;
+            }
+            return false;
+        }
 
         internal static Skills.SkillType WeaponSkill(Player p)
         {
@@ -81,6 +104,7 @@ namespace Pscht_QoL
                     if (crit > 0f && UnityEngine.Random.value < crit)
                     {
                         mult *= 2f;
+                        SkillBonusFight.MarkCrit(hit.m_point);
                         p.Message(MessageHud.MessageType.TopLeft, L.T("Kritischer Treffer!", "Critical hit!"));
                     }
                 }
@@ -234,6 +258,29 @@ namespace Pscht_QoL
                 if (m > best) best = m;
             }
             eitrMultiplier *= best;
+        }
+    }
+
+    /// <summary>Kritischer Treffer: Schadenszahl dick, rot, größer und länger sichtbar.</summary>
+    [HarmonyPatch(typeof(DamageText), "AddInworldText")]
+    internal static class DamageText_AddInworldText_Crit
+    {
+        private static void Postfix(DamageText __instance, DamageText.TextType type, Vector3 pos, string text)
+        {
+            try
+            {
+                if (type > DamageText.TextType.Immune || text == "0" || !SkillBonusFight.TakeCrit(pos)) return;
+                var list = Util.GetField(__instance, "m_worldTexts") as System.Collections.IList;
+                if (list == null || list.Count == 0) return;
+                var inst = list[list.Count - 1];
+                if (!(Util.GetField(inst, "m_textField") is TMPro.TMP_Text tf)) return;
+                tf.color = new Color(1f, 0.1f, 0.1f, 1f);
+                tf.fontStyle |= TMPro.FontStyles.Bold;
+                tf.fontSize *= 1.6f;
+                tf.text += "!";
+                Util.SetField(inst, "m_duration", 2.5f);
+            }
+            catch (Exception e) { Plugin.LogWarn("Krit-Zahl: " + e.Message); }
         }
     }
 }
