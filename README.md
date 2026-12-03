@@ -42,6 +42,8 @@
 | **Sea serpents** | Spawn chance in % (0 = never, 5 = normal, 100 = always), max number, optionally also by day and in any weather |
 | **Steam achievements** | Achievements also work with mods and cheats · unlocks achievements you already earned · removes the "cheated" mark from items |
 | **Quick connect** | Button in the main menu that joins your favourite server directly (address and optional password in the config) |
+| **Skill bonuses** | Extra perks at skill level **25 / 50 / 75 / 100** for every skill, each skill on its own switch · e.g. **double jump**, mining **explosion** and extra ore, extra wood, second fish, longer-lasting food, extra harvest, ingredients back when crafting, **bigger parry window**, arrows/bolts not used up, **critical hits** with melee weapons, cheaper spells and faster eitr |
+| **Raids** | Master switch for all raids plus **one switch per raid** (19 raids) · boss events and Hildir's quest are never blocked · needs the mod on the server |
 
 ### Keys
 
@@ -62,6 +64,7 @@
 | **Alt+1 … Alt+8** | Use an item from the second hotbar |
 | **Ctrl+Y / X / C** | Eat from food slot 1 / 2 / 3 |
 | **Middle click** in inventory | Mark / unmark an item as favorite |
+| **Ctrl+T** | Mining explosion on / off (skill bonus Pickaxes) |
 
 ## Installation
 
@@ -87,7 +90,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 1.2.1 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.0 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -134,6 +137,8 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Seeschlangen** | Spawn-Chance in % (0 = nie, 5 = normal, 100 = immer), Höchstzahl, auf Wunsch auch tagsüber und bei jedem Wetter |
 | **Steam-Erfolge** | Erfolge auch mit Mods und Cheats · schon verdiente Erfolge werden nachgeholt · Cheat-Markierung an Items wird entfernt |
 | **Schnellzugriff Server** | Knopf im Hauptmenü, der direkt auf deinen Server verbindet (Adresse und auf Wunsch Passwort in der Konfig) |
+| **Skill-Boni** | Extras bei Skill-Stufe **25 / 50 / 75 / 100** für jeden Skill, jeder Skill mit eigenem Schalter · z.B. **Doppelsprung**, **Explosion** beim Abbauen und extra Erz, extra Holz, zweiter Fisch, Essen wirkt länger, extra Ernte, Zutaten beim Herstellen zurück, **größeres Parier-Fenster**, Pfeile/Bolzen werden nicht verbraucht, **kritische Treffer** mit Nahkampfwaffen, günstigere Zauber und schnelleres Eitr |
+| **Überfälle** | Hauptschalter für alle Überfälle und **ein Schalter pro Überfall** (19 Überfälle) · Boss-Ereignisse und Hildirs Quest werden nie blockiert · Mod muss auch auf dem Server liegen |
 
 ### Tasten
 
@@ -154,6 +159,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Alt+1 … Alt+8** | Item aus der zweiten Schnellleiste benutzen |
 | **Strg+Y / X / C** | Essen aus Essensslot 1 / 2 / 3 |
 | **Mausrad-Klick** im Inventar | Item als Favorit markieren / entfernen |
+| **Strg+T** | Abbau-Explosion an / aus (Skill-Bonus Spitzhacken) |
 
 ## Installation
 
@@ -176,7 +182,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 1.2.1 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.0 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 

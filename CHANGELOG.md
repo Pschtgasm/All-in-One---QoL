@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0
+- New: **Skill bonuses** (section 28). Extra perks at skill level 25 / 50 / 75 / 100 for every skill you can level in Valheim – on top of what the skill does anyway. Master switch plus one switch per skill (each melee weapon type and both magic schools on their own).
+  - Jump: less fall damage, **double jump** (free at 100).
+  - Pickaxes: chance for extra ore (double at 100), **explosion** that blasts away part of the deposit (toggle with Ctrl+T).
+  - Run, Swim, Sneak, Ride: faster, less stamina, no drowning at Swim 100, sneak attacks +50 % at Sneak 75, mount takes less damage.
+  - Woodcutting: extra wood, more damage to trees, falling trees and logs don't hurt you, chance for a one-hit tree.
+  - Fishing: faster reeling, line breaks less, chance for a second fish, bait back.
+  - Cooking: food lasts longer (shown in the tooltip), chance for an extra portion at cooking stations.
+  - Farming: chance for extra harvest (with message), cheaper planting.
+  - Crafting: chance to get each ingredient back (with message).
+  - Blocking: less block stamina, **bigger parry window** (0.4 s instead of 0.25 s), +20 % damage for 5 s after a parry.
+  - Bows and crossbows: faster draw / reload, 20 % chance to keep the arrow or bolt, more damage, free bow draw at 100.
+  - Swords, knives, clubs, spears, polearms, axes, unarmed: attacks cost less stamina, **critical hits** (double damage, bold red damage number).
+  - Elemental and blood magic: spells cost less eitr, eitr regenerates faster.
+- New: **Raids** (section 29). Master switch "Alle Überfälle" plus one switch for each of the 19 raids. Boss events and Hildir's quest are never blocked. Raids are started by the server, so the mod must be installed there too.
+
 ## 1.2.1
 - New icon (Team Pscht, Pscht QoL).
 
