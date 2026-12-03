@@ -347,6 +347,10 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> BonusCook;
         public static ConfigEntry<bool> BonusFarm;
         public static ConfigEntry<bool> BonusCraft;
+        public static ConfigEntry<bool> BonusBlock;
+        public static ConfigEntry<bool> BonusBow;
+        public static ConfigEntry<bool> BonusCrossbow;
+        public static readonly Dictionary<Skills.SkillType, ConfigEntry<bool>> BonusWeapon = new Dictionary<Skills.SkillType, ConfigEntry<bool>>();
         public static ConfigEntry<KeyboardShortcut> BonusExplosionKey;
         // ---------- 29 Überfälle ----------
         internal const string RaidSection = "29 - Überfälle";
@@ -888,6 +892,18 @@ namespace Pscht_QoL
             BonusCook = c.Bind(s, "Kochen", true, D("Extras für Kochen. Ab 25: Gegessenes Essen wirkt 5 % länger. Ab 50: 10 % Chance auf eine Portion mehr an Kochstationen (Bratspieß, Ofen, Grill). Ab 75: Essen wirkt 10 % länger. Ab 100: Essen wirkt 20 % länger und 20 % Chance auf eine Portion mehr.", "keine Extras"));
             BonusFarm = c.Bind(s, "Landwirtschaft", true, D("Extras für Landwirtschaft. Ab 25: 10 % Chance auf extra Ernte. Ab 50: Pflanzen mit dem Kultivator kostet 50 % weniger Ausdauer. Ab 75: 25 % Chance auf extra Ernte. Ab 100: 50 % Chance auf extra Ernte.", "keine Extras"));
             BonusCraft = c.Bind(s, "Handwerk", true, D("Extras für Handwerk. Beim Herstellen und Aufwerten bekommst du jede Zutat mit etwas Glück zurück. Chance je Zutat: ab 25: 5 %, ab 50: 10 %, ab 75: 15 %, ab 100: 25 %.", "keine Extras"));
+            BonusBlock = c.Bind(s, "Blocken", true, D("Extras für Blocken. Ab 25: Blocken kostet 10 % weniger Ausdauer. Ab 50: Das Zeitfenster zum Parieren ist größer (0,4 statt 0,25 Sekunden nach dem Schild-Heben). Ab 75: Blocken kostet 25 % weniger Ausdauer. Ab 100: Nach einem Parieren machst du 5 Sekunden lang 20 % mehr Schaden.", "keine Extras"));
+            BonusBow = c.Bind(s, "Bögen", true, D("Extras für Bögen. Ab 25: Bogen 10 % schneller spannen. Ab 50: 20 % Chance, dass der Pfeil nicht verbraucht wird. Ab 75: Pfeile machen 15 % mehr Schaden. Ab 100: Bogen spannen kostet keine Ausdauer.", "keine Extras"));
+            BonusCrossbow = c.Bind(s, "Armbrüste", true, D("Extras für Armbrüste. Ab 25: 10 % schneller nachladen. Ab 50: 20 % Chance, dass der Bolzen nicht verbraucht wird. Ab 75: 20 % schneller nachladen. Ab 100: Bolzen machen 15 % mehr Schaden.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Swords] = c.Bind(s, "Schwerter", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Knives] = c.Bind(s, "Messer", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Clubs] = c.Bind(s, "Keulen", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Spears] = c.Bind(s, "Speere", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Polearms] = c.Bind(s, "Stangenwaffen", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Axes] = c.Bind(s, "Äxte", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.Unarmed] = c.Bind(s, "Faustkampf", true, D("Extras für diese Waffenart. Ab 25: Angriffe kosten 5 % weniger Ausdauer. Ab 50: 5 % Chance auf einen kritischen Treffer (doppelter Schaden). Ab 75: Angriffe kosten 15 % weniger Ausdauer. Ab 100: 10 % Chance auf einen kritischen Treffer.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.ElementalMagic] = c.Bind(s, "Elementarmagie", true, D("Extras für diese Magie. Ab 25: Zauber kosten 5 % weniger Eitr. Ab 50: Eitr erholt sich 10 % schneller. Ab 75: Zauber kosten 15 % weniger Eitr. Ab 100: Eitr erholt sich 25 % schneller.", "keine Extras"));
+            BonusWeapon[Skills.SkillType.BloodMagic] = c.Bind(s, "Blutmagie", true, D("Extras für diese Magie. Ab 25: Zauber kosten 5 % weniger Eitr. Ab 50: Eitr erholt sich 10 % schneller. Ab 75: Zauber kosten 15 % weniger Eitr. Ab 100: Eitr erholt sich 25 % schneller.", "keine Extras"));
             BonusExplosionKey = c.Bind(s, "Spitzhacken: Taste Explosion an/aus", new KeyboardShortcut(KeyCode.T, KeyCode.LeftControl), D("Schaltet die Explosion beim Abbauen an oder aus (z.B. in der Nähe der Basis).", "–"));
 
             // ---------- 29 Überfälle ----------
