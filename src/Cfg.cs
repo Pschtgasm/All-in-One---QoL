@@ -246,6 +246,7 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> FoodSlotsEnabled;
         public static ConfigEntry<bool> ShieldSlotEnabled;
         public static ConfigEntry<bool> KeySlotEnabled;
+        public static ConfigEntry<bool> AmmoSlotsEnabled;
         public static ConfigEntry<KeyboardShortcut> FoodKey1;
         public static ConfigEntry<KeyboardShortcut> FoodKey2;
         public static ConfigEntry<KeyboardShortcut> FoodKey3;
@@ -756,6 +757,8 @@ namespace Pscht_QoL
                 D("Eigener Slot für den Gürtel (Megingiard). Er wirkt dort ZUSÄTZLICH zu Wünschelrute oder Irrlicht – im normalen Spiel geht nur eins davon. Wirkt nach Neu-Einloggen.", "Gürtel teilt sich den Platz mit Wünschelrute/Irrlicht"));
             KeySlotEnabled = c.Bind(s, "Schlüssel-Slot: Aktiv", true,
                 D("Ein Slot unter dem Schmuck für Schlüssel (z.B. Krypta-Schlüssel aus dem Sumpf). Türen öffnen sich wie gewohnt, der Schlüssel belegt aber keinen Inventarplatz. Aufgehobene Schlüssel wandern von selbst hinein. Erkennt alle Schlüssel, die eine Tür braucht – auch aus anderen Mods. Wirkt nach Neu-Einloggen.", "kein Schlüssel-Slot"));
+            AmmoSlotsEnabled = c.Bind(s, "Munitionsslots: Aktiv", true,
+                D("3 Slots rechts neben dem Essen für Munition (Pfeile, Bolzen, Kugeln usw.). Hast du keine Munition ausgewählt, nehmen Bogen und Armbrust zuerst die Munition aus dem obersten passenden Slot, dann aus dem nächsten. Ausgewählte Munition hat Vorrang. Wirkt nach Neu-Einloggen.", "keine Munitionsslots"));
             FoodKey1 = c.Bind(s, "Essensslots: Taste 1", new KeyboardShortcut(KeyCode.Y, KeyCode.LeftControl), D("Isst das Essen aus dem ersten Essensslot.", "–"));
             FoodKey2 = c.Bind(s, "Essensslots: Taste 2", new KeyboardShortcut(KeyCode.X, KeyCode.LeftControl), D("Isst das Essen aus dem zweiten Essensslot.", "–"));
             FoodKey3 = c.Bind(s, "Essensslots: Taste 3", new KeyboardShortcut(KeyCode.C, KeyCode.LeftControl), D("Isst das Essen aus dem dritten Essensslot.", "–"));

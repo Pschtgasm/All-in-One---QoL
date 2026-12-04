@@ -35,12 +35,14 @@ namespace Pscht_QoL
         internal const int BeltX = 1;      // Reihe 1, Feld 2: Gürtel (wirkt zusätzlich, Mod schaltet die Wirkung ein)
         internal const int ShieldX = 2;    // Reihe 1, Feld 3: Schild (wird bei Einhandwaffen automatisch angelegt)
         internal const int KeyX = 3;       // Reihe 1, Feld 4: Schlüssel (Krypta-Schlüssel usw.)
+        internal const int AmmoStart = 4;  // Reihe 1, Feld 5–7: Munition 1–3 (rechts neben dem Essen)
+        internal const int AmmoCount = 3;
         internal const int QuickRow = 2;   // Extra-Reihe 3: zweite Schnellleiste (x = 0..7, Alt+1..8)
         internal const int QuickCount = 8;
         internal const int ExtraRows = 3;
         internal static string[] ArmorNames => L.De ? new[] { "Helm", "Brust", "Beine", "Umhang" } : new[] { "Helmet", "Chest", "Legs", "Cape" };
 
-        internal enum Kind { None, Armor, Food, Utility, Trinket, Belt, Quick, Shield, Key }
+        internal enum Kind { None, Armor, Food, Utility, Trinket, Belt, Quick, Shield, Key, Ammo }
 
         private static float _nextCheck;
 
@@ -51,7 +53,32 @@ namespace Pscht_QoL
         internal static bool QuickOn => Cfg.Hotbar2Enabled.Value;
         internal static bool ShieldOn => Cfg.ShieldSlotEnabled.Value;
         internal static bool KeyOn => Cfg.KeySlotEnabled.Value;
-        internal static bool AnyEnabled => ArmorOn || FoodOn || UtilOn || BeltOn || QuickOn || ShieldOn || KeyOn;
+        internal static bool AmmoOn => Cfg.AmmoSlotsEnabled.Value;
+        internal static bool AnyEnabled => ArmorOn || FoodOn || UtilOn || BeltOn || QuickOn || ShieldOn || KeyOn || AmmoOn;
+
+        /// <summary>Munition: Pfeile, Bolzen, Kugeln … (alles, was Bogen/Armbrust/Schleuder als Munition nimmt).</summary>
+        internal static bool IsAmmo(ItemDrop.ItemData item)
+        {
+            if (item?.m_shared == null || string.IsNullOrEmpty(item.m_shared.m_ammoType)) return false;
+            var t = item.m_shared.m_itemType;
+            return t == ItemDrop.ItemData.ItemType.Ammo || t == ItemDrop.ItemData.ItemType.AmmoNonEquipable || t == ItemDrop.ItemData.ItemType.Consumable;
+        }
+
+        /// <summary>Keine Munition ausgewählt: zuerst aus den Munitionsslots von oben nach unten nehmen.</summary>
+        internal static ItemDrop.ItemData AmmoFromSlots(Inventory inv, string ammoName, string matchPrefabName)
+        {
+            if (!AmmoOn || inv == null || string.IsNullOrEmpty(ammoName)) return null;
+            int b = BaseHeight(inv);
+            if (b < 0) return null;
+            for (int i = 0; i < AmmoCount; i++)
+            {
+                var it = inv.GetItemAt(AmmoStart + i, b + 1);
+                if (it != null && IsAmmo(it) && it.m_shared.m_ammoType == ammoName &&
+                    (matchPrefabName == null || (it.m_dropPrefab != null && it.m_dropPrefab.name == matchPrefabName)))
+                    return it;
+            }
+            return null;
+        }
 
         /// <summary>Gürtel (Megingiard): Prefab "BeltStrength" oder ein Hilfsmittel, das Tragkraft gibt.</summary>
         internal static bool IsBelt(ItemDrop.ItemData item)
@@ -99,12 +126,13 @@ namespace Pscht_QoL
             if (dy == 1 && x == BeltX) return Kind.Belt;
             if (dy == 1 && x == ShieldX) return Kind.Shield;
             if (dy == 1 && x == KeyX) return Kind.Key;
+            if (dy == 1 && x >= AmmoStart && x < AmmoStart + AmmoCount) return Kind.Ammo;
             if (dy == QuickRow && x < QuickCount) return Kind.Quick;
             return Kind.None;
         }
 
         internal static bool KindOn(Kind k) =>
-            k == Kind.Armor ? ArmorOn : k == Kind.Food ? FoodOn : k == Kind.Belt ? BeltOn : k == Kind.Quick ? QuickOn : k == Kind.Shield ? ShieldOn : k == Kind.Key ? KeyOn :
+            k == Kind.Armor ? ArmorOn : k == Kind.Food ? FoodOn : k == Kind.Belt ? BeltOn : k == Kind.Quick ? QuickOn : k == Kind.Shield ? ShieldOn : k == Kind.Key ? KeyOn : k == Kind.Ammo ? AmmoOn :
             (k == Kind.Utility || k == Kind.Trinket) && UtilOn;
 
         private static string TypeOf(ItemDrop.ItemData item) =>
@@ -123,6 +151,7 @@ namespace Pscht_QoL
                 case Kind.Quick: return true;   // Schnellleiste: alles erlaubt
                 case Kind.Shield: return TypeOf(item) == "Shield";
                 case Kind.Key: return IsKey(item);
+                case Kind.Ammo: return IsAmmo(item);
             }
             return false;
         }
@@ -293,7 +322,7 @@ namespace Pscht_QoL
             if (!inv.ContainsItem(item) || !IsExtraRow(inv, item.m_gridPos.y)) return;
             // Waffen/Werkzeuge in der zweiten Schnellleiste bleiben dort, auch wenn sie abgelegt werden
             var k0 = KindAt(item.m_gridPos.x, item.m_gridPos.y - BaseHeight(inv));
-            if (k0 == Kind.Quick || k0 == Kind.Shield) return;   // Schild bleibt im Schild-Slot
+            if (k0 == Kind.Quick || k0 == Kind.Shield || k0 == Kind.Ammo) return;   // Schild/Munition bleibt im Slot
             var free = FindFreeNormal(inv);
             if (free.x < 0) return;   // Inventar voll: bleibt im Slot
             item.m_gridPos = free;
@@ -343,7 +372,7 @@ namespace Pscht_QoL
                 var kind = KindAt(x, item.m_gridPos.y - b);
                 bool ok = kind != Kind.None && KindOn(kind) && Fits(item, kind, x);
                 // In einen Ausrüstungs-Slot gezogen = anlegen (Gürtel: Wirkung macht BeltSlot.Tick)
-                if (ok && kind != Kind.Food && kind != Kind.Belt && kind != Kind.Quick && kind != Kind.Shield && kind != Kind.Key && !item.m_equipped) p.EquipItem(item);
+                if (ok && kind != Kind.Food && kind != Kind.Belt && kind != Kind.Quick && kind != Kind.Shield && kind != Kind.Key && kind != Kind.Ammo && !item.m_equipped) p.EquipItem(item);
                 // Schild in den Schild-Slot gelegt, während eine Einhandwaffe in der Hand ist: gleich anlegen
                 if (ok && kind == Kind.Shield && !item.m_equipped && p.LeftItem == null && p.RightItem != null)
                     AutoShield(p, p.RightItem);
@@ -566,14 +595,16 @@ namespace Pscht_QoL
         private static int FoodColCount() => (FoodOn ? FoodCount : 0) + (ShieldOn ? 1 : 0);
         private static int MidCol() => ArmorColCount() > 0 ? 1 : 0;
         private static int FoodCol() => MidCol() + (MidColCount() > 0 ? 1 : 0);
+        private static int AmmoColCount() => AmmoOn ? AmmoCount : 0;
+        private static int AmmoCol() => FoodCol() + (FoodColCount() > 0 ? 1 : 0);
 
         private const float Pad = 10f;        // Rand im Holzfenster
         private const float PanelGap = 14f;   // Abstand zwischen Extra-Slots-Fenster und Schnellleisten-Fenster
 
         /// <summary>Wie viele Reihen hat das obere Fenster (Rüstung / Zusatz / Essen)?</summary>
-        private static int MainRows() => Mathf.Max(ArmorColCount(), Mathf.Max(MidColCount(), FoodColCount()));
+        private static int MainRows() => Mathf.Max(Mathf.Max(ArmorColCount(), AmmoColCount()), Mathf.Max(MidColCount(), FoodColCount()));
         private static int MainCols() =>
-            (ArmorColCount() > 0 ? 1 : 0) + (MidColCount() > 0 ? 1 : 0) + (FoodColCount() > 0 ? 1 : 0);
+            (ArmorColCount() > 0 ? 1 : 0) + (MidColCount() > 0 ? 1 : 0) + (FoodColCount() > 0 ? 1 : 0) + (AmmoColCount() > 0 ? 1 : 0);
 
         /// <summary>Oberkante der zweiten Schnellleiste (unter dem oberen Fenster).</summary>
         private static float QuickTop(float space) => MainRows() > 0 ? MainRows() * space + Pad * 2f + PanelGap : 0f;
@@ -718,6 +749,7 @@ namespace Pscht_QoL
                         case Kind.Key: col = mid; row = keyRow; break;
                         case Kind.Quick: col = x; row = 0; top = QuickTop(space); break;
                         case Kind.Shield: col = FoodCol(); row = FoodOn ? FoodCount : 0; break;
+                        case Kind.Ammo: col = AmmoCol(); row = x - AmmoStart; break;
                         default: col = FoodCol(); row = x - FoodStart; break;
                     }
                     if (holder != null)
@@ -797,7 +829,8 @@ namespace Pscht_QoL
                 {
                     string name = kind == Kind.Armor ? ArmorNames[x]
                                 : kind == Kind.Utility ? L.T("Rute /\nIrrlicht", "Wishbone /\nWisp")
-                                : kind == Kind.Belt ? L.T("Gürtel", "Belt") : kind == Kind.Shield ? L.T("Schild", "Shield") : kind == Kind.Key ? L.T("Schlüssel", "Key") : L.T("Schmuck", "Trinket");
+                                : kind == Kind.Belt ? L.T("Gürtel", "Belt") : kind == Kind.Shield ? L.T("Schild", "Shield") : kind == Kind.Key ? L.T("Schlüssel", "Key")
+                                : kind == Kind.Ammo ? L.T("Munition ", "Ammo ") + (x - AmmoStart + 1) : L.T("Schmuck", "Trinket");
                     if (labelText != null) labelText.text = name;
                     show = show && inv.GetItemAt(x, pos.y) == null;   // Name nur im leeren Slot
                 }
@@ -934,6 +967,25 @@ namespace Pscht_QoL
             int b = ExtraSlots.BaseHeight(__instance);
             if (b < 0) return;
             __result = Math.Max(0, __instance.GetWidth() * b - ExtraSlots.CountNormalItems(__instance));
+        }
+    }
+
+    /// <summary>Munition suchen (keine ausgewählt): zuerst die Munitionsslots von oben nach unten.</summary>
+    [HarmonyPatch(typeof(Inventory), nameof(Inventory.GetAmmoItem))]
+    internal static class Inventory_GetAmmoItem_AmmoSlots
+    {
+        private static bool Prefix(Inventory __instance, string ammoName, string matchPrefabName, ref ItemDrop.ItemData __result)
+        {
+            try
+            {
+                var p = Player.m_localPlayer;
+                if (p == null || __instance != p.GetInventory()) return true;
+                var it = ExtraSlots.AmmoFromSlots(__instance, ammoName, matchPrefabName);
+                if (it == null) return true;
+                __result = it;
+                return false;
+            }
+            catch (Exception e) { Plugin.LogWarn("Munitionsslots: " + e.Message); return true; }
         }
     }
 
