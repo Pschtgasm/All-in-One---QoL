@@ -268,6 +268,8 @@ namespace Pscht_QoL
             ["kein Schlüssel-Slot"] = "no key slot",
             ["3 Slots rechts neben dem Essen für Munition (Pfeile, Bolzen, Kugeln usw.). Hast du keine Munition ausgewählt, nehmen Bogen und Armbrust zuerst die Munition aus dem obersten passenden Slot, dann aus dem nächsten. Ausgewählte Munition hat Vorrang. Wirkt nach Neu-Einloggen."] = "3 slots to the right of the food for ammo (arrows, bolts, bullets etc.). If you have no ammo selected, bow and crossbow take ammo from the topmost matching slot first, then from the next one. Selected ammo comes first. Takes effect after logging in again.",
             ["keine Munitionsslots"] = "no ammo slots",
+            ["Wählt die Munition aus dem nächsten Munitionsslot (nach unten). Hältst du Bogen oder Armbrust, nur passende Munition. Oben in der Mitte steht kurz, welche jetzt aktiv ist."] = "Selects the ammo from the next ammo slot (downwards). While holding a bow or crossbow, only matching ammo. The now active ammo is shown briefly at the top center.",
+            ["Wählt die Munition aus dem vorherigen Munitionsslot (nach oben)."] = "Selects the ammo from the previous ammo slot (upwards).",
             ["kein Schild-Slot, Schild von Hand anlegen"] = "no shield slot, equip the shield by hand",
             ["2 Slots in der mittleren Spalte: Wünschelrute ODER Irrlicht (normales Hilfsmittel) und Schmuck (Trinket). Angelegtes belegt keinen Inventarplatz. Wirkt nach Neu-Einloggen."] = "2 slots in the middle column: wishbone OR wisp (normal utility) and trinket. Equipped items take no inventory space. Takes effect after logging in again.",
             ["keine Slots"] = "no slots",

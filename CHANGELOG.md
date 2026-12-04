@@ -15,7 +15,7 @@
   - Swords, knives, clubs, spears, polearms, axes, unarmed: attacks cost less stamina, **critical hits** (double damage, bold red damage number).
   - Elemental and blood magic: spells cost less eitr, eitr regenerates faster.
 - New: **Raids** (section 29). Master switch "Alle Überfälle" plus one switch for each of the 19 raids. Boss events and Hildir's quest are never blocked. Raids are started by the server, so the mod must be installed there too.
-- New: **3 ammo slots** to the right of the food slots (arrows, bolts, bullets …). With no ammo selected, bow and crossbow use the topmost matching slot first.
+- New: **3 ammo slots** to the right of the food slots (arrows, bolts, bullets …). With no ammo selected, bow and crossbow use the topmost matching slot first. Switch ammo with the arrow keys up / down, the active ammo is shown briefly.
 
 ## 1.2.1
 - New icon (Team Pscht, Pscht QoL).

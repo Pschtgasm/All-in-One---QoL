@@ -247,6 +247,8 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> ShieldSlotEnabled;
         public static ConfigEntry<bool> KeySlotEnabled;
         public static ConfigEntry<bool> AmmoSlotsEnabled;
+        public static ConfigEntry<KeyboardShortcut> AmmoNextKey;
+        public static ConfigEntry<KeyboardShortcut> AmmoPrevKey;
         public static ConfigEntry<KeyboardShortcut> FoodKey1;
         public static ConfigEntry<KeyboardShortcut> FoodKey2;
         public static ConfigEntry<KeyboardShortcut> FoodKey3;
@@ -759,6 +761,8 @@ namespace Pscht_QoL
                 D("Ein Slot unter dem Schmuck für Schlüssel (z.B. Krypta-Schlüssel aus dem Sumpf). Türen öffnen sich wie gewohnt, der Schlüssel belegt aber keinen Inventarplatz. Aufgehobene Schlüssel wandern von selbst hinein. Erkennt alle Schlüssel, die eine Tür braucht – auch aus anderen Mods. Wirkt nach Neu-Einloggen.", "kein Schlüssel-Slot"));
             AmmoSlotsEnabled = c.Bind(s, "Munitionsslots: Aktiv", true,
                 D("3 Slots rechts neben dem Essen für Munition (Pfeile, Bolzen, Kugeln usw.). Hast du keine Munition ausgewählt, nehmen Bogen und Armbrust zuerst die Munition aus dem obersten passenden Slot, dann aus dem nächsten. Ausgewählte Munition hat Vorrang. Wirkt nach Neu-Einloggen.", "keine Munitionsslots"));
+            AmmoNextKey = c.Bind(s, "Munitionsslots: Taste nächste", new KeyboardShortcut(KeyCode.DownArrow), D("Wählt die Munition aus dem nächsten Munitionsslot (nach unten). Hältst du Bogen oder Armbrust, nur passende Munition. Oben in der Mitte steht kurz, welche jetzt aktiv ist.", "–"));
+            AmmoPrevKey = c.Bind(s, "Munitionsslots: Taste vorherige", new KeyboardShortcut(KeyCode.UpArrow), D("Wählt die Munition aus dem vorherigen Munitionsslot (nach oben).", "–"));
             FoodKey1 = c.Bind(s, "Essensslots: Taste 1", new KeyboardShortcut(KeyCode.Y, KeyCode.LeftControl), D("Isst das Essen aus dem ersten Essensslot.", "–"));
             FoodKey2 = c.Bind(s, "Essensslots: Taste 2", new KeyboardShortcut(KeyCode.X, KeyCode.LeftControl), D("Isst das Essen aus dem zweiten Essensslot.", "–"));
             FoodKey3 = c.Bind(s, "Essensslots: Taste 3", new KeyboardShortcut(KeyCode.C, KeyCode.LeftControl), D("Isst das Essen aus dem dritten Essensslot.", "–"));

@@ -498,12 +498,62 @@ namespace Pscht_QoL
 
         internal static void HandleInput()
         {
-            if (!FoodOn) return;
             var p = Player.m_localPlayer;
             if (p == null || Util.InputBlocked()) return;
+            if (AmmoOn)
+            {
+                if (Cfg.AmmoNextKey.Value.IsDown()) SwitchAmmo(p, 1);
+                else if (Cfg.AmmoPrevKey.Value.IsDown()) SwitchAmmo(p, -1);
+            }
+            if (!FoodOn) return;
             if (Cfg.FoodKey1.Value.IsDown()) Eat(p, 0);
             if (Cfg.FoodKey2.Value.IsDown()) Eat(p, 1);
             if (Cfg.FoodKey3.Value.IsDown()) Eat(p, 2);
+        }
+
+        // ---------- Munition per Taste wechseln ----------
+
+        /// <summary>Nächste / vorherige Munition aus den Munitionsslots auswählen (anlegen) und kurz anzeigen.</summary>
+        private static void SwitchAmmo(Player p, int dir)
+        {
+            var inv = p.GetInventory();
+            int b = BaseHeight(inv);
+            if (b < 0) return;
+            // Mit Fernwaffe in der Hand: nur passende Munition
+            var weapon = p.GetCurrentWeapon();
+            string type = weapon?.m_shared != null && !string.IsNullOrEmpty(weapon.m_shared.m_ammoType) ? weapon.m_shared.m_ammoType : null;
+            var slots = new List<int>();
+            for (int i = 0; i < AmmoCount; i++)
+            {
+                var it = inv.GetItemAt(AmmoStart + i, b + 1);
+                if (it != null && IsAmmo(it) && (type == null || it.m_shared.m_ammoType == type)) slots.Add(i);
+            }
+            if (slots.Count == 0)
+            {
+                p.Message(MessageHud.MessageType.Center, type != null ? L.T("Keine passende Munition in den Munitionsslots", "No matching ammo in the ammo slots")
+                                                                      : L.T("Munitionsslots sind leer", "Ammo slots are empty"));
+                return;
+            }
+            // Aktiv ist die ausgewählte Munition, sonst die, die der Bogen gerade nehmen würde (oberster passender Slot)
+            var current = p.GetAmmoItem();
+            int cur = -1;
+            for (int k = 0; k < slots.Count; k++)
+                if (inv.GetItemAt(AmmoStart + slots[k], b + 1) == current) cur = k;
+            if (cur < 0 && current == null && type != null) cur = 0;   // nichts ausgewählt: oberster passender Slot ist aktiv
+            int next = cur < 0 ? (dir > 0 ? 0 : slots.Count - 1) : (cur + dir + slots.Count) % slots.Count;
+            var ammo = inv.GetItemAt(AmmoStart + slots[next], b + 1);
+            if (ammo.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Ammo && !ammo.m_equipped) p.EquipItem(ammo);
+            ShowAmmo(p, ammo, slots[next]);
+        }
+
+        private static void ShowAmmo(Player p, ItemDrop.ItemData ammo, int slot)
+        {
+            int total = 0;
+            foreach (var it in p.GetInventory().GetAllItems())
+                if (it?.m_shared != null && it.m_shared.m_name == ammo.m_shared.m_name) total += it.m_stack;
+            string name = Localization.instance != null ? Localization.instance.Localize(ammo.m_shared.m_name) : ammo.m_shared.m_name;
+            var icon = ammo.GetIcon();
+            p.Message(MessageHud.MessageType.Center, L.T("Munition ", "Ammo ") + (slot + 1) + ": " + name + " (" + total + ")", 0, icon);
         }
 
         private static void Eat(Player p, int index)
