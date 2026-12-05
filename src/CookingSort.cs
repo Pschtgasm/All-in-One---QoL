@@ -145,6 +145,8 @@ namespace Pscht_QoL
                 case ItemDrop.ItemData.ItemType.TwoHandedWeaponLeft:
                 case ItemDrop.ItemData.ItemType.Bow:
                 case ItemDrop.ItemData.ItemType.Attach_Atgeir:
+                    // Humpen, Horn der Feier usw.: zählen in Valheim als Einhandwaffe (Schwert), machen aber keinen Schaden
+                    if (IsFunItem(r, s)) return -1;
                     switch (s.m_skillType)
                     {
                         case Skills.SkillType.Swords: return 0;
@@ -164,6 +166,17 @@ namespace Pscht_QoL
                     }
                 default: return -1;
             }
+        }
+
+        /// <summary>Keine echte Waffe: Humpen, Horn der Feier und andere "Waffen" ohne Kampfschaden.</summary>
+        private static bool IsFunItem(Recipe r, ItemDrop.ItemData.SharedData s)
+        {
+            string n = r.m_item.name ?? "";
+            if (n.IndexOf("Tankard", StringComparison.OrdinalIgnoreCase) >= 0 ||                 n.StartsWith("Horn", StringComparison.OrdinalIgnoreCase) || n.IndexOf("Celebrat", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (s.m_skillType == Skills.SkillType.ElementalMagic || s.m_skillType == Skills.SkillType.BloodMagic ||
+                s.m_skillType == Skills.SkillType.Bows || s.m_skillType == Skills.SkillType.Crossbows ||
+                s.m_skillType == Skills.SkillType.Pickaxes || s.m_skillType == Skills.SkillType.Fishing) return false;   // Schaden kommt hier von Munition/Zauber
+            return CombatDamage(s.m_damages) <= 0f && CombatDamage(s.m_damagesPerLevel) <= 0f;
         }
 
         /// <summary>Stufe, die hergestellt wird: neu = 1, Aufwerten = aktuelle Stufe + 1.</summary>
