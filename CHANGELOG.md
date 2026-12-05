@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+- Recipe groups: tankards and the horn of celebration are listed under "Other" instead of "Swords" (also any other "weapon" without combat damage).
+- Recipe groups: "Bows and crossbows" is now called "Ranged weapons".
+
 ## 2.0.1
 - New: **Skill bonuses** (section 28). Extra perks at skill level 25 / 50 / 75 / 100 for every skill you can level in Valheim – on top of what the skill does anyway. Master switch plus one switch per skill (each melee weapon type and both magic schools on their own).
   - Jump: less fall damage, **double jump** (free at 100).
