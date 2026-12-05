@@ -195,9 +195,9 @@ namespace Pscht_QoL
         {
             Name = "Ausrüstung",
             GroupNames = L.De ? new[] { "Schwerter", "Äxte", "Keulen", "Messer", "Speere", "Stangenwaffen", "Faustwaffen",
-                                 "Bögen und Armbrüste", "Stäbe", "Schilde", "Turmschilde", "Rüstung", "Werkzeuge", "Munition", "Sonstiges" }
+                                 "Fernwaffen", "Stäbe", "Schilde", "Turmschilde", "Rüstung", "Werkzeuge", "Munition", "Sonstiges" }
                              : new[] { "Swords", "Axes", "Clubs", "Knives", "Spears", "Polearms", "Fists",
-                                 "Bows and crossbows", "Staffs", "Shields", "Tower shields", "Armor", "Tools", "Ammo", "Other" },
+                                 "Ranged weapons", "Staffs", "Shields", "Tower shields", "Armor", "Tools", "Ammo", "Other" },
             Open = new[] { true, true, true, true, true, true, true, true, true, true, true, true, true, true, true },
             Labels = L.De ? new[] { "Schaden", "Rüstung", "Blocken" } : new[] { "Damage", "Armor", "Block" },
             Icons = new[] { "SwordIron", "ArmorIronChest", "ShieldBanded" },

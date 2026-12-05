@@ -643,7 +643,7 @@ namespace Pscht_QoL
             PauseWhenAllInMenu = c.Bind(s, "Pause: Wenn alle im Menü sind", true,
                 D("Mehrspieler: Haben alle Spieler das Esc-Menü offen, hält das Spiel an (auch Tageszeit, Gegner, Öfen). Sobald einer das Menü schließt oder jemand neu dazukommt, geht es weiter. Der Mod muss dafür auch auf dem Server sein.", "nur im Einzelspieler Pause"));
             GearGroups = c.Bind(s, "Anzeige: Ausrüstung in Gruppen", true,
-                D("An Werkbank, Schmiede usw. stehen die Rezepte in aufklappbaren Gruppen: Schwerter, Äxte, Keulen, Messer, Speere, Stangenwaffen, Faustwaffen, Bögen und Armbrüste, Stäbe, Schilde, Turmschilde, Rüstung, Werkzeuge, Munition, Sonstiges. Überschrift anklicken = auf/zu.", "eine lange Liste"));
+                D("An Werkbank, Schmiede usw. stehen die Rezepte in aufklappbaren Gruppen: Schwerter, Äxte, Keulen, Messer, Speere, Stangenwaffen, Faustwaffen, Fernwaffen, Stäbe, Schilde, Turmschilde, Rüstung, Werkzeuge, Munition, Sonstiges. Überschrift anklicken = auf/zu.", "eine lange Liste"));
             GearSortButtons = c.Bind(s, "Anzeige: Ausrüstung Sortier-Knöpfe", true,
                 D("Schwert, Brustpanzer und Schild oben rechts im Herstellmenü sortieren nach Schaden (alle Kampf-Schadensarten zusammen, ohne Holzfällen und Abbau), Rüstung oder Blocken – höchster Wert zuerst, jeweils für die Stufe, die du herstellst. Nochmal klicken = normale Reihenfolge.", "keine Sortierung"));
             GearAtWorkbench = c.Bind(s, "Anzeige: Ausrüstung an der Werkbank", true, D("Gruppen und Sortier-Knöpfe an der Werkbank.", "aus"));
