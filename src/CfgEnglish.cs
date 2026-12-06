@@ -181,7 +181,7 @@ namespace Pscht_QoL
             ["nicht möglich"] = "not possible",
             ["Skill-Einstellungen ein/aus."] = "Skill settings on/off.",
             ["So viel schneller steigt dieser Skill. 2 = doppelt, 1 = normal. Kommazahlen mit PUNKT."] = "How much faster this skill rises. 2 = double, 1 = normal. Decimals with a DOT.",
-            ["Hauptschalter für alle Timer. Einzelne Timer im Abschnitt 16 - Timer."] = "Main switch for all timers. Single timers in section 17 - Timer.",
+            ["Hauptschalter für alle Timer. Einzelne Timer im Abschnitt 18 - Timer."] = "Main switch for all timers. Single timers in section 18 - Timer.",
             ["keine Timer"] = "no timers",
             ["Schaltet den dichten Nebel in den Nebellanden ab."] = "Turns off the thick mist in the Mistlands.",
             ["Nebel"] = "mist",

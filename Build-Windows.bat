@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-set "MODVERSION=2.0.2"
+set "MODVERSION=2.0.3"
 cd /d "%~dp0"
 echo ============================================
 echo   All in One QoL %MODVERSION% - Build

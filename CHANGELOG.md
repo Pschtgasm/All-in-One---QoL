@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+- Config: all skill settings are now next to each other – 09 Skills (XP factors + skill loss on death), 10 Own skills, 11 Skill bonuses (was 28). Comfort to Quick access moved down by one (Comfort is now 12, Death 25 …). Your old values are taken over automatically.
+- "Skill loss on death" moved from the Death section to 09 Skills and now follows the Skills on/off switch.
+
 ## 2.0.2
 - Recipe groups: tankards and the horn of celebration are listed under "Other" instead of "Swords" (also any other "weapon" without combat damage).
 - Recipe groups: "Bows and crossbows" is now called "Ranged weapons".

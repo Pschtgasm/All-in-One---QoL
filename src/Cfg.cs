@@ -302,14 +302,14 @@ namespace Pscht_QoL
         public static ConfigEntry<float> TameXp;
 
         internal const string ExploreSection = "10 - Eigene Skills";
-        internal const string ExtraSlotsSection = "19 - Extra-Slots";
-        internal const string RadarSection = "20 - Radar";
-        internal const string SyncSection = "21 - Server-Sync";
-        internal const string HelpersSection = "22 - Inventar-Hilfen";
-        internal const string TrophySection = "23 - Trophäen";
-        internal const string DeathSection = "24 - Tod";
-        internal const string SerpentSection = "25 - Seeschlangen";
-        internal const string AchievementSection = "26 - Steam-Erfolge";
+        internal const string ExtraSlotsSection = "20 - Extra-Slots";
+        internal const string RadarSection = "21 - Radar";
+        internal const string SyncSection = "22 - Server-Sync";
+        internal const string HelpersSection = "23 - Inventar-Hilfen";
+        internal const string TrophySection = "24 - Trophäen";
+        internal const string DeathSection = "25 - Tod";
+        internal const string SerpentSection = "26 - Seeschlangen";
+        internal const string AchievementSection = "27 - Steam-Erfolge";
 
         // ---------- 23 Trophäen ----------
         public static ConfigEntry<bool> TrophyEnabled;
@@ -332,12 +332,12 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> AchievementsSync;
         public static ConfigEntry<bool> AchievementsClearItems;
         // ---------- 27 Schnellzugriff ----------
-        internal const string QuickSection = "27 - Schnellzugriff Server";
+        internal const string QuickSection = "28 - Schnellzugriff Server";
         public static ConfigEntry<bool> QuickEnabled;
         public static ConfigEntry<string> QuickAddress;
         public static ConfigEntry<string> QuickName;
-        // ---------- 28 Skill-Boni ----------
-        internal const string SkillBonusSection = "28 - Skill-Boni";
+        // ---------- 11 Skill-Boni ----------
+        internal const string SkillBonusSection = "11 - Skill-Boni";
         public static ConfigEntry<bool> SkillBonusEnabled;
         public static ConfigEntry<bool> BonusJump;
         public static ConfigEntry<bool> BonusPickaxe;
@@ -619,10 +619,12 @@ namespace Pscht_QoL
                 SkillXp[t] = c.Bind(s, "XP-Faktor: " + name, 2f,
                     D("So viel schneller steigt dieser Skill. 2 = doppelt, 1 = normal. Kommazahlen mit PUNKT.", "1", F(0.1f, 100f)));
             }
+            DeathSkillLoss = c.Bind(s, "Tod: Skill-Verlust (Faktor)", 1f,
+                D("Wie viel Skill du beim Tod verlierst, mal diesen Faktor. 0 = kein Verlust, 0.5 = halb so viel, 1 = normal. Kommazahlen mit PUNKT.", "1", F(0f, 5f)));
 
             // =====================================================================
-            s = "11 - Komfort";
-            HoverTimers = c.Bind(s, "Timer beim Drüberschauen", true, D("Hauptschalter für alle Timer. Einzelne Timer im Abschnitt 16 - Timer.", "keine Timer"));
+            s = "12 - Komfort";
+            HoverTimers = c.Bind(s, "Timer beim Drüberschauen", true, D("Hauptschalter für alle Timer. Einzelne Timer im Abschnitt 18 - Timer.", "keine Timer"));
             NoMist = c.Bind(s, "Kein Nebel in den Nebellanden", true, D("Schaltet den dichten Nebel in den Nebellanden ab.", "Nebel"));
             CookGroups = c.Bind(s, "Anzeige: Kochrezepte in Gruppen", true,
                 D("An Stationen mit Essen (Kessel, Zubereitungstisch, Metkessel, auch aus anderen Mods) stehen die Rezepte in aufklappbaren Gruppen: Gesundheit, Ausdauer, Eitr, Tränke und Met, Zutaten und Sonstiges. Überschrift anklicken = auf/zu.", "eine lange Liste"));
@@ -660,14 +662,14 @@ namespace Pscht_QoL
             KeepEquipmentSwimming = c.Bind(s, "Ausrüstung beim Schwimmen behalten", true, D("Waffe und Schild werden beim Schwimmen nicht weggesteckt.", "werden weggesteckt"));
 
             // =====================================================================
-            s = "12 - Massenernte";
+            s = "13 - Massenernte";
             HarvestEnabled = c.Bind(s, "Aktiv", true, D("Beim Ernten werden gleiche Pflanzen in der Nähe mitgeerntet, Bienenstöcke ebenso.", "aus"));
             HarvestRadius = c.Bind(s, "Radius (Meter)", 6f, D("", "–", F(1f, 30f)));
             HarvestMax = c.Bind(s, "Max. Pflanzen auf einmal", 100, D("", "–", I(1, 500)));
             HarvestSameType = c.Bind(s, "Nur gleiche Sorte", true, D("true = nur dieselbe Pflanze (z.B. nur Karotten).", "–"));
 
             // =====================================================================
-            s = "13 - Kisten";
+            s = "14 - Kisten";
             BiggerChests = c.Bind(s, "Größe: Aktiv", true, D("Kistengrößen unten verwenden.", "aus"));
             foreach (var ch in Chests)
                 ChestSizeEntries[ch[0]] = c.Bind(s, "Größe: " + ch[1], ch[2],
@@ -691,7 +693,7 @@ namespace Pscht_QoL
                 D("Im Inventar: Item mit der Maus festhalten und Taste drücken = gelöscht. Ausgerüstetes wird nie gelöscht.", "–"));
 
             // =====================================================================
-            s = "14 - Werkbank-Erweiterungen";
+            s = "15 - Werkbank-Erweiterungen";
             ExtensionsEnabled = c.Bind(s, "Aktiv", true, D("Kompaktere Werkbank-Erweiterungen (wirkt nach Neu-Einloggen).", "aus"));
             ExtensionDistance = c.Bind(s, "Max. Abstand zur Werkbank (Meter)", 5f,
                 D("Wie weit eine Erweiterung (Hackklotz, Gerbgestell usw.) entfernt stehen darf.", "5 m", F(1f, 50f)));
@@ -699,12 +701,12 @@ namespace Pscht_QoL
                 D("0 = Erweiterungen dürfen direkt nebeneinander stehen.", "ca. 1 m", F(0f, 10f)));
 
             // =====================================================================
-            s = "15 - Portale";
+            s = "16 - Portale";
             PortalsEnabled = c.Bind(s, "Aktiv", true,
                 D("E am Portal öffnet ein Fenster: Name (bis 30 Zeichen), Ziel (alle Portale der Welt) und Standard-Portal. Der Mod muss dafür auch auf dem Server installiert sein.", "nur Name"));
 
             // =====================================================================
-            s = "16 - Smarte Kisten";
+            s = "17 - Smarte Kisten";
             SmartEnabled = c.Bind(s, "Aktiv", true,
                 D("Legst du ein Item in eine Kiste, in der es noch nicht liegt, wandert es in eine Kiste in der Nähe, die es schon hat (oder die gleiche Gruppe, z.B. Holz zu Holz). Die Ziel-Kiste leuchtet kurz rot auf.", "aus"));
             SmartRange = c.Bind(s, "Reichweite (Meter)", 30f, D("", "–", F(1f, 100f)));
@@ -725,14 +727,14 @@ namespace Pscht_QoL
                 D("Hältst du diese Taste beim Einlagern, bleibt das Item in der offenen Kiste.", "–"));
 
             // =====================================================================
-            s = "17 - Timer";
+            s = "18 - Timer";
             TimerPlants = c.Bind(s, "Pflanzen", true, D("Restzeit bei Pflanzen und Setzlingen.", "keine Anzeige"));
             TimerFermenter = c.Bind(s, "Gärbottich", true, D("Restzeit beim Gären.", "keine Anzeige"));
             TimerBeehive = c.Bind(s, "Bienenstock", true, D("Zeit bis zum nächsten Honig.", "keine Anzeige"));
             TimerTames = c.Bind(s, "Tiere", true, D("Zähmen, Liebe, Trächtigkeit, Erwachsenwerden.", "nur Zähm-Prozent"));
 
             // =====================================================================
-            s = "18 - Tag, Nacht und Uhr";
+            s = "19 - Tag, Nacht und Uhr";
             // "Anzeige" fängt mit A an, damit es im Editor ganz oben steht
             ClockEnabled = c.Bind(s, "Anzeige: Uhr", true,
                 D("Zeigt oben in der Mitte eine Uhr (ausgeblendet, solange Inventar, Kiste oder Karte offen ist).", "keine Uhr"));
@@ -842,8 +844,6 @@ namespace Pscht_QoL
             // ---------- 24 Tod ----------
             s = DeathSection;
             DeathEnabled = c.Bind(s, "Aktiv", true, D("Alle Einstellungen dieses Abschnitts ein/aus.", "aus"));
-            DeathSkillLoss = c.Bind(s, "Skill-Verlust: Faktor", 1f,
-                D("Wie viel Skill du beim Tod verlierst, mal diesen Faktor. 0 = kein Verlust, 0.5 = halb so viel, 1 = normal. Kommazahlen mit PUNKT.", "1", F(0f, 5f)));
             DeathKeepEquipped = c.Bind(s, "Behalten: Angelegte Ausrüstung", true,
                 D("Angelegte Waffen, Rüstung, Umhang, Gürtel usw. bleiben beim Tod an dir. Der Rest kommt wie gewohnt in den Grabstein.", "alles in den Grabstein"));
             DeathKeepHotbar = c.Bind(s, "Behalten: Schnellleiste", false,
@@ -885,7 +885,7 @@ namespace Pscht_QoL
             QuickPassword = c.Bind(s, "Server: Passwort", "",
                 D("Freiwillig: Passwort des Servers. Dann wird es beim Verbinden über den Knopf automatisch eingegeben. Leer = Valheim fragt wie gewohnt. Achtung: steht als lesbarer Text in dieser Datei, also die Datei nicht weitergeben.", "Passwort jedes Mal eintippen"));
 
-            // ---------- 28 Skill-Boni ----------
+            // ---------- 11 Skill-Boni ----------
             s = SkillBonusSection;
             SkillBonusEnabled = c.Bind(s, "Aktiv", true, D("Alle Skill-Boni ein/aus. Jeder Skill hat unten seinen eigenen Schalter. Die Boni kommen zusätzlich zu dem, was der Skill in Valheim sowieso bringt.", "keine Extras"));
             BonusJump = c.Bind(s, "Springen", true, D("Extras für Springen. Ab 25: 10 % weniger Fallschaden. Ab 50: Doppelsprung (in der Luft nochmal springen). Ab 75: Fallschaden erst ab 4 m mehr Höhe. Ab 100: Doppelsprung kostet keine Ausdauer.", "keine Extras"));
@@ -924,15 +924,34 @@ namespace Pscht_QoL
         /// <summary>Alte Abschnitts-Namen (vor 1.22) → neue.</summary>
         private static readonly Dictionary<string, string> RenamedSections = new Dictionary<string, string>
         {
+            // 2.0.3: Skill-Boni als 11 (alle Skill-Abschnitte untereinander), Komfort bis Schnellzugriff eins nach unten
+            { "28 - Skill-Boni", SkillBonusSection },
+            { "11 - Komfort", "12 - Komfort" },
+            { "12 - Massenernte", "13 - Massenernte" },
+            { "13 - Kisten", "14 - Kisten" },
+            { "14 - Werkbank-Erweiterungen", "15 - Werkbank-Erweiterungen" },
+            { "15 - Portale", "16 - Portale" },
+            { "16 - Smarte Kisten", "17 - Smarte Kisten" },
+            { "17 - Timer", "18 - Timer" },
+            { "18 - Tag, Nacht und Uhr", "19 - Tag, Nacht und Uhr" },
+            { "19 - Extra-Slots", ExtraSlotsSection },
+            { "20 - Radar", RadarSection },
+            { "21 - Server-Sync", SyncSection },
+            { "22 - Inventar-Hilfen", HelpersSection },
+            { "23 - Trophäen", TrophySection },
+            { "24 - Tod", DeathSection },
+            { "25 - Seeschlangen", SerpentSection },
+            { "26 - Steam-Erfolge", AchievementSection },
+            { "27 - Schnellzugriff Server", QuickSection },
             // 1.29.3: eigene Skills als 10, alles ab Komfort eins nach unten
-            { "10 - Komfort", "11 - Komfort" },
-            { "11 - Massenernte", "12 - Massenernte" },
-            { "12 - Kisten", "13 - Kisten" },
-            { "13 - Werkbank-Erweiterungen", "14 - Werkbank-Erweiterungen" },
-            { "14 - Portale", "15 - Portale" },
-            { "15 - Smarte Kisten", "16 - Smarte Kisten" },
-            { "16 - Timer", "17 - Timer" },
-            { "17 - Tag, Nacht und Uhr", "18 - Tag, Nacht und Uhr" },
+            { "10 - Komfort", "12 - Komfort" },
+            { "11 - Massenernte", "13 - Massenernte" },
+            { "12 - Kisten", "14 - Kisten" },
+            { "13 - Werkbank-Erweiterungen", "15 - Werkbank-Erweiterungen" },
+            { "14 - Portale", "16 - Portale" },
+            { "15 - Smarte Kisten", "17 - Smarte Kisten" },
+            { "16 - Timer", "18 - Timer" },
+            { "17 - Tag, Nacht und Uhr", "19 - Tag, Nacht und Uhr" },
             { "18 - Extra-Slots", ExtraSlotsSection },
             { "19 - Radar", RadarSection },
             { "20 - Server-Sync", SyncSection },
@@ -972,6 +991,7 @@ namespace Pscht_QoL
             Take(ExploreRadiusMin, Old("22 - Erkunden", "Radius bei Skill 0 (Meter)"));
             Take(ExploreRadiusMax, Old("22 - Erkunden", "Radius bei Skill 100 (Meter)"));
             Take(ExploreXp, Old("22 - Erkunden", "XP-Faktor"));
+            Take(DeathSkillLoss, Old("24 - Tod", "Skill-Verlust: Faktor"));
 
             string ships = Old("03 - Material aus Kisten", "Schiffe ignorieren"), carts = Old("03 - Material aus Kisten", "Karren ignorieren");
             if (ships != null || carts != null)

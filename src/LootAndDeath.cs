@@ -34,7 +34,7 @@ namespace Pscht_QoL
     {
         private static bool Prefix(Skills __instance)
         {
-            if (!Cfg.DeathEnabled.Value || Mathf.Approximately(Cfg.DeathSkillLoss.Value, 1f)) return true;
+            if (!Cfg.SkillsEnabled.Value || Mathf.Approximately(Cfg.DeathSkillLoss.Value, 1f)) return true;
             float f = __instance.m_DeathLowerFactor * Game.m_skillReductionRate * Cfg.DeathSkillLoss.Value;
             if (f > 0f) __instance.LowerAllSkills(f);
             return false;
