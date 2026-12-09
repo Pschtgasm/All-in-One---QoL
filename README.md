@@ -28,7 +28,7 @@
 | **Skills** | XP factor for every skill · own skills **Exploring** (map reveal radius grows), **Sailing** (faster ship) and **Taming** (stronger tames) |
 | **Comfort** | **Pause in multiplayer** when everyone is in the Esc menu · **craft amount** (craft several at once) and **×N** behind each recipe · **recipe groups** and **sort buttons** (health, stamina, eitr / damage, armor, block) at cooking and crafting stations · no mist · auto-closing doors · ballistas ignore players and tames · keep weapons while swimming · remove carts and ships with the hammer |
 | **Mass harvest** | Harvest all plants of the same kind nearby, beehives too |
-| **Chests** | Size per chest type · **label [K]** with a **sign on the chest** (text and item picture) · sign side **[L]** · picture **[G]** · **quick stack [P]** · **sort [O]** · **delete item [Del]** · hotbar protection |
+| **Chests** | Size per chest type · **label [K]** with a **sign on the chest** (text and item picture) · sign side **[L]** · picture **[G]** · **chest search [J]** · **quick stack [P]** · **sort [O]** · **delete item [Del]** · hotbar protection |
 | **Workbench extensions** | Extensions may stand farther away and right next to each other |
 | **Portals** | **E** opens a window: **name**, **target** (all portals of the world) and **default portal** (new portals connect to it automatically) |
 | **Smart chests** | Items move to the chest that already holds the same item or group · hold **LAlt** = store normally |
@@ -55,6 +55,7 @@
 | **G** | In an open chest: put the picture of the item under the mouse on the sign |
 | **P** | Quick stack into chests nearby |
 | **O** | Sort inventory and open chest |
+| **J** | Chest search: type an item (or point at one in the inventory) – chests nearby that contain it light up |
 | **Del** | Delete an item in the inventory |
 | hold **LAlt** | While storing: the item stays in the open chest |
 | **LAlt+F / G / H** | All tames follow / stay / come to you |
@@ -90,7 +91,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.3 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.4 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -123,7 +124,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Skills** | XP-Faktor für jeden Skill · eigene Skills **Erkunden** (Karten-Radius wächst), **Segeln** (schnelleres Schiff) und **Zähmen** (stärkere Tiere) |
 | **Komfort** | **Pause im Mehrspieler**, wenn alle im Esc-Menü sind · **Anzahl-Feld** (mehrere auf einmal herstellen) und **×N** hinter jedem Rezept · **Rezept-Gruppen** und **Sortier-Knöpfe** (Gesundheit, Ausdauer, Eitr / Schaden, Rüstung, Blocken) · kein Nebel · Türen schließen von selbst · Ballisten ignorieren Spieler und Tiere · Waffen beim Schwimmen behalten · Karren und Schiffe mit dem Hammer abbauen |
 | **Massenernte** | Gleiche Pflanzen in der Nähe mit ernten, Bienenstöcke auch |
-| **Kisten** | Größe je Kistenart · **beschriften [K]** mit **Schild auf der Kiste** (Text und Item-Bild) · Schild-Seite **[L]** · Bild **[G]** · **Quick Stack [P]** · **Sortieren [O]** · **Item löschen [Entf]** · Hotbar-Schutz |
+| **Kisten** | Größe je Kistenart · **beschriften [K]** mit **Schild auf der Kiste** (Text und Item-Bild) · Schild-Seite **[L]** · Bild **[G]** · **Kisten-Suche [J]** · **Kisten-Suche [J]** · **Quick Stack [P]** · **Sortieren [O]** · **Item löschen [Entf]** · Hotbar-Schutz |
 | **Werkbank-Erweiterungen** | Erweiterungen dürfen weiter weg und direkt nebeneinander stehen |
 | **Portale** | **E** öffnet ein Fenster: **Name**, **Ziel** (alle Portale der Welt) und **Standard-Portal** (neue Portale verbinden sich automatisch damit) |
 | **Smarte Kisten** | Items wandern in die Kiste mit dem gleichen Item oder der gleichen Gruppe · **LAlt** halten = normal ablegen |
@@ -150,6 +151,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **G** | In der offenen Kiste: Bild des Items unter der Maus aufs Schild |
 | **P** | Quick Stack in Kisten in der Nähe |
 | **O** | Inventar und offene Kiste sortieren |
+| **J** | Kisten-Suche: Item eingeben (oder im Inventar draufzeigen) – Kisten in der Nähe, in denen es liegt, leuchten auf |
 | **Entf** | Item im Inventar löschen |
 | **LAlt** halten | Beim Einlagern: Item bleibt in der offenen Kiste |
 | **LAlt+F / G / H** | Alle Tiere folgen / bleiben / herholen |
@@ -182,7 +184,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.3 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.4 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 

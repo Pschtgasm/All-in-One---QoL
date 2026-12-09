@@ -10,7 +10,7 @@ namespace Pscht_QoL
     {
         public const string Guid = "pscht.allinoneqol";
         public const string ModName = "All in One QoL";
-        public const string Version = "2.0.3";
+        public const string Version = "2.0.4";
         /// <summary>Konfig-Datei vor 1.0 (BepInEx\config\pscht.qol.cfg) – wird beim ersten Start übernommen.</summary>
         internal const string OldGuid = "pscht.qol";
 
@@ -101,7 +101,7 @@ namespace Pscht_QoL
 
         private void Update()
         {
-            try { ChestFeatures.HandleInput(); }
+            try { ChestFeatures.HandleInput(); ChestSearch.HandleInput(); }
             catch (Exception e) { Logger.LogWarning("Tastenfehler: " + e.Message); }
             try { ExtraSlots.HandleInput(); ExtraSlots.Tick(); BeltSlot.Tick(); }
             catch (Exception e) { Logger.LogWarning("Extra-Slots: " + e.Message); }

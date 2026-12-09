@@ -9,6 +9,11 @@ namespace Pscht_QoL
 
         private static readonly Dictionary<string, string> Map = new Dictionary<string, string>
         {
+            // 2.0.4: Kisten-Suche
+            ["Kisten-Suche: Taste drücken und einen Item-Namen eingeben (oder im offenen Inventar auf ein Item zeigen). Alle Kisten in der Nähe, in denen es liegt, leuchten kurz auf – mit Name und Anzahl darüber."] = "Chest search: press the key and type an item name (or point at an item in the open inventory). All chests nearby that contain it light up for a moment – with name and amount above them.",
+            ["Taste für die Kisten-Suche."] = "Key for the chest search.",
+            ["So weit um dich herum werden Kisten durchsucht."] = "Chests within this distance around you are searched.",
+            ["So lange leuchten die gefundenen Kisten."] = "How long the found chests stay lit.",
             // 1.2.0: Trophäen, Tod, Seeschlangen, Steam-Erfolge
             ["Alle Skill-Boni ein/aus. Jeder Skill hat unten seinen eigenen Schalter. Die Boni kommen zusätzlich zu dem, was der Skill in Valheim sowieso bringt."] = "All skill bonuses on/off. Each skill has its own switch below. The bonuses come on top of what the skill already does in Valheim.",
             ["Extras für Springen. Ab 25: 10 % weniger Fallschaden. Ab 50: Doppelsprung (in der Luft nochmal springen). Ab 75: Fallschaden erst ab 4 m mehr Höhe. Ab 100: Doppelsprung kostet keine Ausdauer."] = "Extras for Jump. From 25: 10 % less fall damage. From 50: double jump (jump again in the air). From 75: fall damage only starts 4 m higher. From 100: double jump costs no stamina.",

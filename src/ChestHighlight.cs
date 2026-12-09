@@ -16,9 +16,16 @@ namespace Pscht_QoL
             Plugin.Instance.StartCoroutine(Run(c.gameObject, Cfg.SmartHighlightSeconds.Value));
         }
 
-        private static IEnumerator Run(GameObject go, float seconds)
+        /// <summary>Wie Flash, aber mit eigener Farbe und Dauer (z.B. Kisten-Suche).</summary>
+        internal static void Flash(Container c, Color col, float seconds)
         {
-            Color col = ChestSign.ColorByName(Cfg.SmartHighlightColor.Value, new Color(1f, 0.15f, 0.1f));
+            if (c == null || Plugin.Instance == null) return;
+            Plugin.Instance.StartCoroutine(Run(c.gameObject, seconds, col));
+        }
+
+        private static IEnumerator Run(GameObject go, float seconds, Color? color = null)
+        {
+            Color col = color ?? ChestSign.ColorByName(Cfg.SmartHighlightColor.Value, new Color(1f, 0.15f, 0.1f));
             float end = Time.time + Mathf.Max(0.2f, seconds);
             while (Time.time < end && go != null)
             {

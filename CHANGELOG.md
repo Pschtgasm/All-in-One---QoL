@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.4
+- New: **Chest search [J]**. Press J and type an item name (part of the name is enough), or point at an item in the open inventory and press J. All chests within 30 m that contain it glow for 15 seconds, with the item name and amount above them, plus a message how many chests and how many items in total. Settings in "14 - Chests" (on/off, key, range, duration).
+
 ## 2.0.3
 - Config: all skill settings are now next to each other – 09 Skills (XP factors + skill loss on death), 10 Own skills, 11 Skill bonuses (was 28). Comfort to Quick access moved down by one (Comfort is now 12, Death 25 …). Your old values are taken over automatically.
 - "Skill loss on death" moved from the Death section to 09 Skills and now follows the Skills on/off switch.

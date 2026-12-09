@@ -195,6 +195,10 @@ namespace Pscht_QoL
         public static ConfigEntry<KeyboardShortcut> SortKey;
         public static readonly Fixed<bool> DeleteEnabled = new Fixed<bool>(true);
         public static ConfigEntry<KeyboardShortcut> DeleteKey;
+        public static ConfigEntry<bool> ChestSearchEnabled;
+        public static ConfigEntry<KeyboardShortcut> ChestSearchKey;
+        public static ConfigEntry<float> ChestSearchRange;
+        public static ConfigEntry<float> ChestSearchSeconds;
         public static readonly Fixed<bool> DeleteProtectEquipped = new Fixed<bool>(true);
 
         // ---------- 13 Werkbank-Erweiterungen ----------
@@ -691,6 +695,14 @@ namespace Pscht_QoL
                 D("Sortiert dein Inventar und die geöffnete Kiste (Stapel werden zusammengelegt).", "–"));
             DeleteKey = c.Bind(s, "Löschen: Taste", new KeyboardShortcut(KeyCode.Delete),
                 D("Im Inventar: Item mit der Maus festhalten und Taste drücken = gelöscht. Ausgerüstetes wird nie gelöscht.", "–"));
+            ChestSearchEnabled = c.Bind(s, "Suche: Aktiv", true,
+                D("Kisten-Suche: Taste drücken und einen Item-Namen eingeben (oder im offenen Inventar auf ein Item zeigen). Alle Kisten in der Nähe, in denen es liegt, leuchten kurz auf – mit Name und Anzahl darüber.", "aus"));
+            ChestSearchKey = c.Bind(s, "Suche: Taste", new KeyboardShortcut(KeyCode.J),
+                D("Taste für die Kisten-Suche.", "–"));
+            ChestSearchRange = c.Bind(s, "Suche: Reichweite (Meter)", 30f,
+                D("So weit um dich herum werden Kisten durchsucht.", "–", F(5f, 100f)));
+            ChestSearchSeconds = c.Bind(s, "Suche: Anzeigedauer (Sekunden)", 15f,
+                D("So lange leuchten die gefundenen Kisten.", "–", F(3f, 120f)));
 
             // =====================================================================
             s = "15 - Werkbank-Erweiterungen";

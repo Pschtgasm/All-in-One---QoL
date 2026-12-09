@@ -230,7 +230,7 @@ namespace Pscht_QoL
             try { return drop != null ? drop.m_itemData.GetIcon() : null; } catch { return null; }
         }
 
-        private static TMP_FontAsset GetFont()
+        internal static TMP_FontAsset GetFont()
         {
             if (_font != null) return _font;
             var all = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
