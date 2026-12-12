@@ -96,7 +96,9 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 ## More from Team Pscht
 
 - [Viking's Feast](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/) – new dishes, meads, animal feed and a Runic Cauldron that grows with your journey.
+- [Viking's Starlevel](https://thunderstore.io/c/valheim/p/Pscht/Vikings_Starlevel/) – enemies with up to 10 stars and 16 elite affixes, 5 difficulty presets.
 - All Team Pscht mods: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/) · source and support: [github.com/Pschtgasm](https://github.com/Pschtgasm)
+- 💬 **Discord – Valheim Mods - Team Pscht:** questions, problems, wishes and previews of new content: [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ)
 
 ---
 
@@ -189,11 +191,15 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 ## Mehr von Team Pscht
 
 - [Viking's Feast](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/) – neue Gerichte, Mets, Tierfutter und ein Runenkessel, der mit deiner Reise wächst.
+- [Viking's Starlevel](https://thunderstore.io/c/valheim/p/Pscht/Vikings_Starlevel/) – Gegner mit bis zu 10 Sternen und 16 Elite-Eigenschaften, 5 Schwierigkeitsstufen.
 - Alle Mods von Team Pscht: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/) · Quellcode und Support: [github.com/Pschtgasm](https://github.com/Pschtgasm)
+- 💬 **Discord – Valheim Mods - Team Pscht:** Fragen, Probleme, Wünsche und Vorschaubilder neuer Inhalte: [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ)
 
 ---
 
 ## 🛠️ Support
+
+💬 **Discord:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – quick help, ideas and previews / schnelle Hilfe, Ideen und Vorschaubilder.
 
 ### English
 
