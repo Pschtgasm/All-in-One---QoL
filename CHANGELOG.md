@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.5
+- Mod page: new **Preview** section with pictures and short videos (chest search, cultivator grid, planting, mass harvest, chest labels, extra slots).
+
 ## 2.0.4
 - New: **Chest search [J]**. Press J and type an item name (part of the name is enough), or point at an item in the open inventory and press J. All chests within 30 m that contain it glow for 15 seconds, with the item name and amount above them, plus a message how many chests and how many items in total. Settings in "14 - Chests" (on/off, key, range, duration).
 

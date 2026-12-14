@@ -13,6 +13,28 @@
 
 ---
 
+## Preview
+
+*Click a picture with ▶ to watch the video.*
+
+**Chest search [J]** – type an item name (or point at an item in your inventory): every chest nearby that holds it lights up and shows the amount.
+[![▶ Chest search video](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_search.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/chest_search.mp4)
+
+**Cultivator grid** – plant a whole field at once, size with Ctrl + arrow keys.
+[![▶ Cultivator grid video](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/cultivator_grid.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/cultivator_grid.mp4)
+
+**Plant everything** – berry bushes, mushrooms, thistles, saplings and all crops in the cultivator.
+[![▶ Cultivator plants video](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/cultivator_plants.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/cultivator_plants.mp4)
+
+**Mass harvest** – harvest all plants of the same kind with one press.
+[![▶ Mass harvest video](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/mass_harvest.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/mass_harvest.mp4)
+
+**Chest labels** – text and item picture right on the chest.
+![Chest labels](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_labels.jpg)
+
+**Extra slots** – armor, belt, food (Ctrl+Y/X/C), ammo, shield and a second hotbar (Alt+1 … 8).
+![Extra slots and second hotbar](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/extra_slots.jpg)
+
 ## Features
 
 | Area | What it does (default) |
@@ -91,7 +113,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.4 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.5 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -110,6 +132,28 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 - Jede Einstellung zeigt den **Vanilla-Wert** zum Vergleich.
 - **Deutsch und Englisch:** der Mod übernimmt automatisch die Sprache von Valheim (oder in der Konfig wählen).
 - **Server-Sync:** der Server schickt seine Einstellungen an alle Spieler.
+
+## Vorschau
+
+*Bild mit ▶ anklicken = Video ansehen.*
+
+**Kisten-Suche [J]** – Item-Namen eingeben (oder im Inventar auf ein Item zeigen): alle Kisten in der Nähe, die es haben, leuchten auf und zeigen die Anzahl.
+[![▶ Video Kisten-Suche](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_search.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/chest_search.mp4)
+
+**Kultivator-Raster** – ein ganzes Feld auf einmal pflanzen, Größe mit Strg + Pfeiltasten.
+[![▶ Video Kultivator-Raster](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/cultivator_grid.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/cultivator_grid.mp4)
+
+**Alles pflanzen** – Beerenbüsche, Pilze, Disteln, Setzlinge und alle Feldfrüchte im Kultivator.
+[![▶ Video Pflanzen](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/cultivator_plants.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/cultivator_plants.mp4)
+
+**Massenernte** – alle Pflanzen der gleichen Sorte mit einem Druck ernten.
+[![▶ Video Massenernte](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/mass_harvest.jpg)](https://github.com/Pschtgasm/All-in-One---QoL/raw/main/docs/media/mass_harvest.mp4)
+
+**Kisten beschriften** – Text und Item-Bild direkt auf der Kiste.
+![Kisten-Schilder](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_labels.jpg)
+
+**Extra-Slots** – Rüstung, Gürtel, Essen (Strg+Y/X/C), Munition, Schild und eine zweite Schnellleiste (Alt+1 … 8).
+![Extra-Slots und zweite Schnellleiste](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/extra_slots.jpg)
 
 ## Funktionen
 
@@ -186,7 +230,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.4 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.5 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 
