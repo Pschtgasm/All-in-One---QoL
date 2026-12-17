@@ -54,7 +54,7 @@ namespace Pscht_QoL
         private static int SlotOf(Inventory inv, ItemDrop.ItemData item)
         {
             int b = ExtraSlots.BaseHeight(inv);
-            if (b < 0 || item == null || item.m_gridPos.y != b + ExtraSlots.AccRow || item.m_gridPos.x >= ExtraSlots.AccCount) return -1;
+            if (b < 0 || item == null || ExtraSlots.Loading || !Fits(item) || item.m_gridPos.y != b + ExtraSlots.AccRow || item.m_gridPos.x >= ExtraSlots.AccCount) return -1;
             return inv.ContainsItem(item) ? item.m_gridPos.x : -1;
         }
 
@@ -175,7 +175,7 @@ namespace Pscht_QoL
     {
         private static bool Prefix(Humanoid __instance, object[] __args, ref bool __result)
         {
-            if (!ExtraSlots.AccOn || __args.Length == 0) return true;
+            if (!ExtraSlots.AccOn || ExtraSlots.Loading || __args.Length == 0) return true;
             if (!(__instance is Player p) || p != Player.m_localPlayer) return true;
             if (!(__args[0] is ItemDrop.ItemData item)) return true;
             if (ExtraSlots.BaseHeight(p.GetInventory()) < 0) return true;

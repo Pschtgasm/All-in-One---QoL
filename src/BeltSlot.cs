@@ -75,7 +75,7 @@ namespace Pscht_QoL
     {
         private static bool Prefix(Humanoid __instance, object[] __args, ref bool __result)
         {
-            if (!ExtraSlots.BeltOn || __args.Length == 0) return true;
+            if (!ExtraSlots.BeltOn || ExtraSlots.Loading || __args.Length == 0) return true;
             if (!(__instance is Player p) || p != Player.m_localPlayer) return true;
             if (!(__args[0] is ItemDrop.ItemData item) || !ExtraSlots.IsBelt(item)) return true;
             if (ExtraSlots.BaseHeight(p.GetInventory()) < 0) return true;

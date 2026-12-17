@@ -244,6 +244,9 @@ namespace Pscht_QoL
             if (b > 0) p.m_customData[BaseKey] = b.ToString();
         }
 
+        /// <summary>Player.Load läuft gerade (Reihenzahl noch nicht gesetzt): Slot-Logik beim Wiederanlegen nicht anwenden.</summary>
+        internal static bool Loading;
+
         /// <summary>Normale Höhe (ohne Extra-Reihe) oder -1, wenn das Inventar nicht erweitert ist.</summary>
         internal static int BaseHeight(Inventory inv) =>
             inv != null && Extended.TryGetValue(inv, out var info) ? info.BaseHeight : -1;
@@ -421,6 +424,10 @@ namespace Pscht_QoL
                 parts.Add(ItemId(it) + "|" + it.m_gridPos.x + "|" + (it.m_gridPos.y - b));
             }
             if (parts.Count == 0) return;
+            // Mehrmals gestorben, alter Grabstein noch nicht geholt: alte Plätze behalten, neue dazu (max. 60)
+            if (p.m_customData.TryGetValue(MemKey, out var old) && !string.IsNullOrEmpty(old))
+                parts.InsertRange(0, old.Split(';'));
+            if (parts.Count > 60) parts.RemoveRange(0, parts.Count - 60);
             p.m_customData[MemKey] = string.Join(";", parts);
             Plugin.LogInfo("Extra-Slots: " + parts.Count + " Slot-Plätze für den Grabstein gemerkt");
         }
@@ -471,12 +478,17 @@ namespace Pscht_QoL
 
         // ---------- Schild automatisch ----------
 
+        /// <summary>Magie-Waffe (Elementar-/Blutmagie)? Dazu wird kein Schild automatisch angelegt.</summary>
+        internal static bool IsStaff(ItemDrop.ItemData item) =>
+            item.m_shared.m_skillType == Skills.SkillType.ElementalMagic || item.m_shared.m_skillType == Skills.SkillType.BloodMagic;
+
         /// <summary>Einhandwaffe in die Hand genommen und linke Hand frei: Schild aus dem Schild-Slot anlegen.
         /// Bei Zweihandwaffen und Bögen nimmt Valheim den Schild selbst ab; er bleibt dann im Slot liegen.</summary>
         internal static void AutoShield(Player p, ItemDrop.ItemData item)
         {
             if (!ShieldOn || item?.m_shared == null) return;
             if (item.m_shared.m_itemType != ItemDrop.ItemData.ItemType.OneHandedWeapon) return;
+            if (IsStaff(item)) return;   // Stäbe (z. B. Viking Arsenal: Einhand, linke Hand für Zaubersteine): kein Schild dazu
             if (p.LeftItem != null) return;
             var inv = p.GetInventory();
             int b = BaseHeight(inv);
@@ -926,6 +938,9 @@ namespace Pscht_QoL
     [HarmonyPatch(typeof(Player), "Load")]
     internal static class Player_Load_ExtraSlots
     {
+        private static void Prefix() => ExtraSlots.Loading = true;   // beim Laden stimmt die Reihenzahl noch nicht
+        private static void Finalizer() => ExtraSlots.Loading = false;
+
         private static void Postfix(Player __instance)
         {
             var inv = __instance.GetInventory();
@@ -966,7 +981,7 @@ namespace Pscht_QoL
     {
         private static void Postfix(Humanoid __instance, object[] __args, bool __result)
         {
-            if (!__result || !ExtraSlots.AnyEnabled || __args.Length == 0) return;
+            if (!__result || !ExtraSlots.AnyEnabled || ExtraSlots.Loading || __args.Length == 0) return;
             if (__instance is Player p && p == Player.m_localPlayer && __args[0] is ItemDrop.ItemData item)
             {
                 if (AccessorySlots.GearEquipped(p, item)) ExtraSlots.PlaceEquipped(p, item);   // Zubehör/Gürtel im eigenen Slot: nicht verschieben
@@ -1060,6 +1075,32 @@ namespace Pscht_QoL
             if (inv == null || Player.m_localPlayer == null || inv != Player.m_localPlayer.GetInventory()) return;
             try { ExtraSlots.Layout(__instance, inv); }
             catch (Exception e) { Plugin.LogWarn("Extra-Slots Anzeige: " + e.Message); }
+        }
+    }
+}
+
+namespace Pscht_QoL
+{
+    /// <summary>Fehlersuche: Welche angelegten Items legt Valheim beim Einloggen nicht wieder an, und warum?</summary>
+    [HarmonyLib.HarmonyPatch(typeof(Player), "EquipInventoryItems")]
+    internal static class Player_EquipInventoryItems_Log
+    {
+        private static void Prefix(Player __instance, out System.Collections.Generic.List<ItemDrop.ItemData> __state)
+        {
+            __state = new System.Collections.Generic.List<ItemDrop.ItemData>(__instance.GetInventory().GetEquippedItems());
+        }
+
+        private static void Postfix(Player __instance, System.Collections.Generic.List<ItemDrop.ItemData> __state)
+        {
+            int b = ExtraSlots.BaseHeight(__instance.GetInventory());
+            foreach (var it in __state)
+            {
+                if (it?.m_shared == null || it.m_equipped) continue;
+                Plugin.LogInfo("Einloggen: " + it.m_dropPrefab?.name + " (" + it.m_shared.m_name + ", Typ " + it.m_shared.m_itemType +
+                    ") NICHT wieder angelegt. Platz " + it.m_gridPos + " (normale Reihen " + b + "), Haltbarkeit " + it.m_durability.ToString("0.#") +
+                    "/" + it.GetMaxDurability().ToString("0.#") + ", Weltstufe " + it.m_worldLevel + ", Schwimmen " + __instance.IsSwimming() +
+                    ", Angriff " + __instance.InAttack() + ", tot " + __instance.IsDead());
+            }
         }
     }
 }
