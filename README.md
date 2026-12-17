@@ -46,13 +46,13 @@
 | **Items** | Stack size ×20 · weight ×0.5 · no movement penalty from gear · items float |
 | **Stations** | Seconds per item and capacity for smelter, blast furnace, kiln, spinning wheel, windmill, eitr refinery · fermenter and beehive time · fill **from chests**, **Shift + E** = fill to max · kiln only takes normal wood |
 | **Fires** | No fuel needed (campfires, braziers, all other fires – each on its own) · no smoke |
-| **Building** | No rain/water damage · bigger workbench range · no roof needed · auto repair gear and buildings at the workbench · build in dungeons · protect the ground around portals |
+| **Building** | No rain/water damage · bigger workbench range · no roof needed · auto repair gear and buildings at the workbench · build in dungeons · protect the ground around portals · **move furniture, full chests and stations [N]** |
 | **Skills** | XP factor for every skill · own skills **Exploring** (map reveal radius grows), **Sailing** (faster ship) and **Taming** (stronger tames) |
 | **Comfort** | **Pause in multiplayer** when everyone is in the Esc menu · **craft amount** (craft several at once) and **×N** behind each recipe · **recipe groups** and **sort buttons** (health, stamina, eitr / damage, armor, block) at cooking and crafting stations · no mist · auto-closing doors · ballistas ignore players and tames · keep weapons while swimming · remove carts and ships with the hammer |
 | **Mass harvest** | Harvest all plants of the same kind nearby, beehives too |
-| **Chests** | Size per chest type · **label [K]** with a **sign on the chest** (text and item picture) · sign side **[L]** · picture **[G]** · **chest search [J]** · **quick stack [P]** · **sort [O]** · **delete item [Del]** · hotbar protection |
+| **Chests** | Size per chest type · **label [K]** with a **sign on the chest** (text and item picture) · sign side **[L]** · picture **[G]** · **chest search [J]** · **contents shown on hover** · **quick stack [P]** · **sort [O]** · **delete item [Del]** · hotbar protection |
 | **Workbench extensions** | Extensions may stand farther away and right next to each other |
-| **Portals** | **E** opens a window: **name**, **target** (all portals of the world) and **default portal** (new portals connect to it automatically) |
+| **Portals** | **E** opens a window: **name**, **target** (all portals of the world) and **default portal** (new portals connect to it automatically) · **faster teleport** (portals and dungeons) |
 | **Smart chests** | Items move to the chest that already holds the same item or group · hold **LAlt** = store normally |
 | **Timers** | Time left on plants, fermenter, beehive, taming, love, pregnancy, growing up |
 | **Day, night and clock** | Length of day and night · clock at the top with day number, Valheim time and real time |
@@ -78,6 +78,7 @@
 | **P** | Quick stack into chests nearby |
 | **O** | Sort inventory and open chest |
 | **J** | Chest search: type an item (or point at one in the inventory) – chests nearby that contain it light up |
+| **N** | With the hammer: move the furniture, chest or station you look at (click = place, N = cancel) |
 | **Del** | Delete an item in the inventory |
 | hold **LAlt** | While storing: the item stays in the open chest |
 | **LAlt+F / G / H** | All tames follow / stay / come to you |
@@ -113,7 +114,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.5 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.6 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -166,13 +167,13 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Items** | Stapel ×20 · Gewicht ×0,5 · keine Bewegungsstrafe durch Ausrüstung · Items schwimmen |
 | **Stationen** | Sekunden pro Stück und Kapazität für Schmelzofen, Hochofen, Köhlerei, Spinnrad, Windmühle, Eitr-Raffinerie · Zeit für Gärbottich und Bienenstock · befüllen **aus Kisten**, **Shift + E** = bis Max · Köhlerei nur mit normalem Holz |
 | **Feuer** | Kein Brennstoff nötig (Lagerfeuer, Kohlebecken, alle anderen Feuer – jeweils einzeln) · kein Rauch |
-| **Bauen** | Kein Regen-/Wasserschaden · größere Werkbank-Reichweite · kein Dach nötig · Ausrüstung und Gebäude an der Werkbank reparieren · Bauen in Dungeons · Boden um Portale schützen |
+| **Bauen** | Kein Regen-/Wasserschaden · größere Werkbank-Reichweite · kein Dach nötig · Ausrüstung und Gebäude an der Werkbank reparieren · Bauen in Dungeons · Boden um Portale schützen · **Möbel, volle Kisten und Stationen verschieben [N]** |
 | **Skills** | XP-Faktor für jeden Skill · eigene Skills **Erkunden** (Karten-Radius wächst), **Segeln** (schnelleres Schiff) und **Zähmen** (stärkere Tiere) |
 | **Komfort** | **Pause im Mehrspieler**, wenn alle im Esc-Menü sind · **Anzahl-Feld** (mehrere auf einmal herstellen) und **×N** hinter jedem Rezept · **Rezept-Gruppen** und **Sortier-Knöpfe** (Gesundheit, Ausdauer, Eitr / Schaden, Rüstung, Blocken) · kein Nebel · Türen schließen von selbst · Ballisten ignorieren Spieler und Tiere · Waffen beim Schwimmen behalten · Karren und Schiffe mit dem Hammer abbauen |
 | **Massenernte** | Gleiche Pflanzen in der Nähe mit ernten, Bienenstöcke auch |
-| **Kisten** | Größe je Kistenart · **beschriften [K]** mit **Schild auf der Kiste** (Text und Item-Bild) · Schild-Seite **[L]** · Bild **[G]** · **Kisten-Suche [J]** · **Kisten-Suche [J]** · **Quick Stack [P]** · **Sortieren [O]** · **Item löschen [Entf]** · Hotbar-Schutz |
+| **Kisten** | Größe je Kistenart · **beschriften [K]** mit **Schild auf der Kiste** (Text und Item-Bild) · Schild-Seite **[L]** · Bild **[G]** · **Kisten-Suche [J]** · **Inhalt beim Draufschauen** · **Quick Stack [P]** · **Sortieren [O]** · **Item löschen [Entf]** · Hotbar-Schutz |
 | **Werkbank-Erweiterungen** | Erweiterungen dürfen weiter weg und direkt nebeneinander stehen |
-| **Portale** | **E** öffnet ein Fenster: **Name**, **Ziel** (alle Portale der Welt) und **Standard-Portal** (neue Portale verbinden sich automatisch damit) |
+| **Portale** | **E** öffnet ein Fenster: **Name**, **Ziel** (alle Portale der Welt) und **Standard-Portal** (neue Portale verbinden sich automatisch damit) · **schneller teleportieren** (Portale und Dungeons) |
 | **Smarte Kisten** | Items wandern in die Kiste mit dem gleichen Item oder der gleichen Gruppe · **LAlt** halten = normal ablegen |
 | **Timer** | Restzeit bei Pflanzen, Gärbottich, Bienenstock, Zähmen, Liebe, Trächtigkeit, Erwachsen |
 | **Tag, Nacht und Uhr** | Länge von Tag und Nacht · Uhr oben mit Tag-Nummer, Valheim-Zeit und echter Uhrzeit |
@@ -198,6 +199,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **P** | Quick Stack in Kisten in der Nähe |
 | **O** | Inventar und offene Kiste sortieren |
 | **J** | Kisten-Suche: Item eingeben (oder im Inventar draufzeigen) – Kisten in der Nähe, in denen es liegt, leuchten auf |
+| **N** | Mit dem Hammer: Möbel, Kiste oder Station verschieben, auf die du schaust (Klick = hinstellen, N = abbrechen) |
 | **Entf** | Item im Inventar löschen |
 | **LAlt** halten | Beim Einlagern: Item bleibt in der offenen Kiste |
 | **LAlt+F / G / H** | Alle Tiere folgen / bleiben / herholen |
@@ -230,7 +232,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.5 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.6 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 

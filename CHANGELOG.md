@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6
+- New: **Move furniture and full chests [N]**. Hammer in hand, look at a piece of furniture, chest, item stand or crafting station, press N, click to place it somewhere else (mouse wheel rotates). Contents, name, owner and fill level stay. Costs no material, N again cancels. Settings in "08 - Building".
+- New: **Chest contents on hover**. Look at a chest and its contents are listed without opening it (largest amounts first, 10 lines). Settings in "14 - Chests".
+- New: **Faster teleport**. Portals and dungeon entrances continue as soon as the destination is fully loaded instead of always waiting 8 or 2 seconds, and the destination loads much faster while the screen is black. Switch in "16 - Portals".
+
 ## 2.0.5
 - Mod page: new **Preview** section with pictures and short videos (chest search, cultivator grid, planting, mass harvest, chest labels, extra slots).
 

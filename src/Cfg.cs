@@ -195,6 +195,11 @@ namespace Pscht_QoL
         public static ConfigEntry<KeyboardShortcut> SortKey;
         public static readonly Fixed<bool> DeleteEnabled = new Fixed<bool>(true);
         public static ConfigEntry<KeyboardShortcut> DeleteKey;
+        public static ConfigEntry<bool> ChestContentsEnabled;
+        public static ConfigEntry<int> ChestContentsLines;
+        public static ConfigEntry<bool> FastTeleport;
+        public static ConfigEntry<bool> MoveEnabled;
+        public static ConfigEntry<KeyboardShortcut> MoveKey;
         public static ConfigEntry<bool> ChestSearchEnabled;
         public static ConfigEntry<KeyboardShortcut> ChestSearchKey;
         public static ConfigEntry<float> ChestSearchRange;
@@ -612,6 +617,10 @@ namespace Pscht_QoL
             PortalTerrainProtection = c.Bind(s, "Portal: Boden schützen", true, D("Hacke, Spitzhacke usw. verändern den Boden um Portale nicht.", "aus"));
             DeconstructVehicles = c.Bind(s, "Karren und Schiffe mit Hammer abbauen", true,
                 D("Vorher leer räumen! Das Wrack verschwindet nach 10 Sekunden.", "nicht möglich"));
+            MoveEnabled = c.Bind(s, "Verschieben: Aktiv", true,
+                D("Möbel, Kisten (auch volle) und Stationen umstellen, ohne sie abzureißen: Hammer in die Hand, draufschauen, Taste drücken, mit Klick neu hinstellen. Inhalt, Name und Füllstand bleiben. Nochmal die Taste = abbrechen. Kostet kein Material.", "abreißen und neu bauen"));
+            MoveKey = c.Bind(s, "Verschieben: Taste", new KeyboardShortcut(KeyCode.N),
+                D("Taste zum Verschieben (mit Hammer in der Hand).", "–"));
 
             // =====================================================================
             s = "09 - Skills";
@@ -703,6 +712,10 @@ namespace Pscht_QoL
                 D("So weit um dich herum werden Kisten durchsucht.", "–", F(5f, 100f)));
             ChestSearchSeconds = c.Bind(s, "Suche: Anzeigedauer (Sekunden)", 15f,
                 D("So lange leuchten die gefundenen Kisten.", "–", F(3f, 120f)));
+            ChestContentsEnabled = c.Bind(s, "Anzeige: Inhalt beim Draufschauen", true,
+                D("Schaust du eine Kiste an, steht ihr Inhalt als Liste da, ohne sie zu öffnen. Private Kisten anderer Spieler zeigen nichts.", "nur der Name"));
+            ChestContentsLines = c.Bind(s, "Anzeige: Inhalt Max. Zeilen", 10,
+                D("So viele Items werden höchstens aufgelistet, die größten Mengen zuerst.", "–", I(1, 30)));
 
             // =====================================================================
             s = "15 - Werkbank-Erweiterungen";
@@ -716,6 +729,8 @@ namespace Pscht_QoL
             s = "16 - Portale";
             PortalsEnabled = c.Bind(s, "Aktiv", true,
                 D("E am Portal öffnet ein Fenster: Name (bis 30 Zeichen), Ziel (alle Portale der Welt) und Standard-Portal. Der Mod muss dafür auch auf dem Server installiert sein.", "nur Name"));
+            FastTeleport = c.Bind(s, "Schneller teleportieren", true,
+                D("Portale und Dungeon-Eingänge: Es geht weiter, sobald das Ziel fertig geladen ist, statt immer die volle Zeit zu warten.", "Portal mindestens 8 Sekunden, Dungeon 2 Sekunden"));
 
             // =====================================================================
             s = "17 - Smarte Kisten";

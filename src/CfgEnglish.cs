@@ -317,6 +317,15 @@ namespace Pscht_QoL
             ["So viel weniger Schaden nehmen zahme Tiere bei Skill 100."] = "This much less damage tamed animals take at skill 100.",
             ["So viel mehr Schaden machen zahme Tiere bei Skill 100."] = "This much more damage tamed animals deal at skill 100.",
             ["Wie schnell der Skill steigt."] = "How fast the skill rises.",
+            // 2.0.6
+            ["Möbel, Kisten (auch volle) und Stationen umstellen, ohne sie abzureißen: Hammer in die Hand, draufschauen, Taste drücken, mit Klick neu hinstellen. Inhalt, Name und Füllstand bleiben. Nochmal die Taste = abbrechen. Kostet kein Material."] = "Move furniture, chests (even full ones) and stations without tearing them down: hammer in hand, look at it, press the key, click to place it again. Contents, name and fill level stay. Press the key again = cancel. Costs no material.",
+            ["abreißen und neu bauen"] = "tear down and rebuild",
+            ["Taste zum Verschieben (mit Hammer in der Hand)."] = "Key for moving (with the hammer in hand).",
+            ["Schaust du eine Kiste an, steht ihr Inhalt als Liste da, ohne sie zu öffnen. Private Kisten anderer Spieler zeigen nichts."] = "When you look at a chest, its contents are listed without opening it. Private chests of other players show nothing.",
+            ["nur der Name"] = "only the name",
+            ["So viele Items werden höchstens aufgelistet, die größten Mengen zuerst."] = "At most this many items are listed, largest amounts first.",
+            ["Portale und Dungeon-Eingänge: Es geht weiter, sobald das Ziel fertig geladen ist, statt immer die volle Zeit zu warten."] = "Portals and dungeon entrances: you continue as soon as the destination is fully loaded instead of always waiting the full time.",
+            ["Portal mindestens 8 Sekunden, Dungeon 2 Sekunden"] = "portal at least 8 seconds, dungeon 2 seconds",
         };
     }
 }

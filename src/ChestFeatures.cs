@@ -334,6 +334,7 @@ namespace Pscht_QoL
     {
         private static void Postfix(Container __instance, ref string __result)
         {
+            __result = ChestContents.Insert(__instance, __result);
             if (!Cfg.ChestTagEnabled.Value) return;
             string tag = ChestFeatures.GetTag(__instance);
             if (!string.IsNullOrEmpty(tag))

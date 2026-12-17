@@ -10,7 +10,7 @@ namespace Pscht_QoL
     {
         public const string Guid = "pscht.allinoneqol";
         public const string ModName = "All in One QoL";
-        public const string Version = "2.0.5";
+        public const string Version = "2.0.6";
         /// <summary>Konfig-Datei vor 1.0 (BepInEx\config\pscht.qol.cfg) – wird beim ersten Start übernommen.</summary>
         internal const string OldGuid = "pscht.qol";
 
@@ -101,7 +101,7 @@ namespace Pscht_QoL
 
         private void Update()
         {
-            try { ChestFeatures.HandleInput(); ChestSearch.HandleInput(); }
+            try { ChestFeatures.HandleInput(); ChestSearch.HandleInput(); MovePieces.Tick(); }
             catch (Exception e) { Logger.LogWarning("Tastenfehler: " + e.Message); }
             try { ExtraSlots.HandleInput(); ExtraSlots.Tick(); BeltSlot.Tick(); }
             catch (Exception e) { Logger.LogWarning("Extra-Slots: " + e.Message); }
@@ -113,6 +113,8 @@ namespace Pscht_QoL
             catch (Exception e) { Logger.LogWarning("Portalmenü: " + e.Message); }
             try { CultivatorBushes.Tick(); CultivatorGrid.Tick(); }
             catch (Exception e) { Logger.LogWarning("Kultivator-Raster: " + e.Message); }
+            try { FastTeleport.Tick(); }
+            catch (Exception e) { Logger.LogWarning("Teleport: " + e.Message); }
             try { Radar.Tick(); }
             catch (Exception e) { Logger.LogWarning("Radar: " + e.Message); }
             try { PauseSync.Tick(); }
