@@ -39,10 +39,12 @@ namespace Pscht_QoL
         internal const int AmmoCount = 3;
         internal const int QuickRow = 2;   // Extra-Reihe 3: zweite Schnellleiste (x = 0..7, Alt+1..8)
         internal const int QuickCount = 8;
-        internal const int ExtraRows = 3;
+        internal const int AccRow = 3;     // Extra-Reihe 4: Zubehör 1–3 (Ring, Kette, Buch, Ohrring … aus anderen Mods)
+        internal const int AccCount = 3;
+        internal const int ExtraRows = 4;
         internal static string[] ArmorNames => L.De ? new[] { "Helm", "Brust", "Beine", "Umhang" } : new[] { "Helmet", "Chest", "Legs", "Cape" };
 
-        internal enum Kind { None, Armor, Food, Utility, Trinket, Belt, Quick, Shield, Key, Ammo }
+        internal enum Kind { None, Armor, Food, Utility, Trinket, Belt, Quick, Shield, Key, Ammo, Accessory }
 
         private static float _nextCheck;
 
@@ -54,7 +56,8 @@ namespace Pscht_QoL
         internal static bool ShieldOn => Cfg.ShieldSlotEnabled.Value;
         internal static bool KeyOn => Cfg.KeySlotEnabled.Value;
         internal static bool AmmoOn => Cfg.AmmoSlotsEnabled.Value;
-        internal static bool AnyEnabled => ArmorOn || FoodOn || UtilOn || BeltOn || QuickOn || ShieldOn || KeyOn || AmmoOn;
+        internal static bool AccOn => Cfg.AccessorySlotsEnabled.Value;
+        internal static bool AnyEnabled => ArmorOn || FoodOn || UtilOn || BeltOn || QuickOn || ShieldOn || KeyOn || AmmoOn || AccOn;
 
         /// <summary>Munition: Pfeile, Bolzen, Kugeln … (alles, was Bogen/Armbrust/Schleuder als Munition nimmt).</summary>
         internal static bool IsAmmo(ItemDrop.ItemData item)
@@ -128,11 +131,12 @@ namespace Pscht_QoL
             if (dy == 1 && x == KeyX) return Kind.Key;
             if (dy == 1 && x >= AmmoStart && x < AmmoStart + AmmoCount) return Kind.Ammo;
             if (dy == QuickRow && x < QuickCount) return Kind.Quick;
+            if (dy == AccRow && x < AccCount) return Kind.Accessory;
             return Kind.None;
         }
 
         internal static bool KindOn(Kind k) =>
-            k == Kind.Armor ? ArmorOn : k == Kind.Food ? FoodOn : k == Kind.Belt ? BeltOn : k == Kind.Quick ? QuickOn : k == Kind.Shield ? ShieldOn : k == Kind.Key ? KeyOn : k == Kind.Ammo ? AmmoOn :
+            k == Kind.Armor ? ArmorOn : k == Kind.Food ? FoodOn : k == Kind.Belt ? BeltOn : k == Kind.Quick ? QuickOn : k == Kind.Shield ? ShieldOn : k == Kind.Key ? KeyOn : k == Kind.Ammo ? AmmoOn : k == Kind.Accessory ? AccOn :
             (k == Kind.Utility || k == Kind.Trinket) && UtilOn;
 
         private static string TypeOf(ItemDrop.ItemData item) =>
@@ -152,6 +156,7 @@ namespace Pscht_QoL
                 case Kind.Shield: return TypeOf(item) == "Shield";
                 case Kind.Key: return IsKey(item);
                 case Kind.Ammo: return IsAmmo(item);
+                case Kind.Accessory: return AccessorySlots.Fits(item);
             }
             return false;
         }
@@ -164,6 +169,7 @@ namespace Pscht_QoL
             if (a >= 0 && ArmorOn) { x = a; return true; }
             string t = TypeOf(item);
             if (BeltOn && IsBelt(item)) return false;   // Gürtel läuft über den eigenen Slot (BeltSlot)
+            if (AccOn && AccessorySlots.InSlot(item)) return false;   // liegt im Zubehör-Slot (AccessorySlots)
             if (t == "Utility" && UtilOn) { x = UtilityX; return true; }
             if (t == "Trinket" && UtilOn) { x = TrinketX; dy = 1; return true; }
             if (t == "Shield" && ShieldOn) { x = ShieldX; dy = 1; return true; }
@@ -322,7 +328,7 @@ namespace Pscht_QoL
             if (!inv.ContainsItem(item) || !IsExtraRow(inv, item.m_gridPos.y)) return;
             // Waffen/Werkzeuge in der zweiten Schnellleiste bleiben dort, auch wenn sie abgelegt werden
             var k0 = KindAt(item.m_gridPos.x, item.m_gridPos.y - BaseHeight(inv));
-            if (k0 == Kind.Quick || k0 == Kind.Shield || k0 == Kind.Ammo) return;   // Schild/Munition bleibt im Slot
+            if (k0 == Kind.Quick || k0 == Kind.Shield || k0 == Kind.Ammo || k0 == Kind.Accessory) return;   // Schild/Munition/Zubehör bleibt im Slot
             var free = FindFreeNormal(inv);
             if (free.x < 0) return;   // Inventar voll: bleibt im Slot
             item.m_gridPos = free;
@@ -349,7 +355,7 @@ namespace Pscht_QoL
                 if (item.m_gridPos.y < b)
                 {
                     // Angelegte Rüstung / Hilfsmittel / Schmuck gehört in seinen Slot
-                    if (item.m_equipped && EquipSlot(item, out int sx, out int sdy))
+                    if (item.m_equipped && !AccessorySlots.Flagged(item) && EquipSlot(item, out int sx, out int sdy))
                     {
                         var occupant = inv.GetItemAt(sx, b + sdy);
                         if (occupant == null || !occupant.m_equipped)
@@ -372,7 +378,7 @@ namespace Pscht_QoL
                 var kind = KindAt(x, item.m_gridPos.y - b);
                 bool ok = kind != Kind.None && KindOn(kind) && Fits(item, kind, x);
                 // In einen Ausrüstungs-Slot gezogen = anlegen (Gürtel: Wirkung macht BeltSlot.Tick)
-                if (ok && kind != Kind.Food && kind != Kind.Belt && kind != Kind.Quick && kind != Kind.Shield && kind != Kind.Key && kind != Kind.Ammo && !item.m_equipped) p.EquipItem(item);
+                if (ok && kind != Kind.Food && kind != Kind.Belt && kind != Kind.Quick && kind != Kind.Shield && kind != Kind.Key && kind != Kind.Ammo && kind != Kind.Accessory && !item.m_equipped) p.EquipItem(item);
                 // Schild in den Schild-Slot gelegt, während eine Einhandwaffe in der Hand ist: gleich anlegen
                 if (ok && kind == Kind.Shield && !item.m_equipped && p.LeftItem == null && p.RightItem != null)
                     AutoShield(p, p.RightItem);
@@ -642,9 +648,11 @@ namespace Pscht_QoL
         // Ausgeschaltete Spalten fallen weg, die anderen rücken nach links.
         private static int ArmorColCount() => ArmorOn ? ArmorCount : 0;
         private static int MidColCount() => (UtilOn ? 2 : 0) + (BeltOn ? 1 : 0) + (KeyOn ? 1 : 0);
-        private static int FoodColCount() => (FoodOn ? FoodCount : 0) + (ShieldOn ? 1 : 0);
+        private static int FoodColCount() => (FoodOn ? FoodCount : 0) + (ShieldOn && !AccOn ? 1 : 0);
+        private static int AccColCount() => AccOn ? AccCount + (ShieldOn ? 1 : 0) : 0;   // Schild unter dem Zubehör
         private static int MidCol() => ArmorColCount() > 0 ? 1 : 0;
-        private static int FoodCol() => MidCol() + (MidColCount() > 0 ? 1 : 0);
+        private static int AccCol() => MidCol() + (MidColCount() > 0 ? 1 : 0);   // Zubehör zwischen Mitte und Essen
+        private static int FoodCol() => AccCol() + (AccColCount() > 0 ? 1 : 0);
         private static int AmmoColCount() => AmmoOn ? AmmoCount : 0;
         private static int AmmoCol() => FoodCol() + (FoodColCount() > 0 ? 1 : 0);
 
@@ -652,9 +660,9 @@ namespace Pscht_QoL
         private const float PanelGap = 14f;   // Abstand zwischen Extra-Slots-Fenster und Schnellleisten-Fenster
 
         /// <summary>Wie viele Reihen hat das obere Fenster (Rüstung / Zusatz / Essen)?</summary>
-        private static int MainRows() => Mathf.Max(Mathf.Max(ArmorColCount(), AmmoColCount()), Mathf.Max(MidColCount(), FoodColCount()));
+        private static int MainRows() => Mathf.Max(Mathf.Max(Mathf.Max(ArmorColCount(), AmmoColCount()), Mathf.Max(MidColCount(), FoodColCount())), AccColCount());
         private static int MainCols() =>
-            (ArmorColCount() > 0 ? 1 : 0) + (MidColCount() > 0 ? 1 : 0) + (FoodColCount() > 0 ? 1 : 0) + (AmmoColCount() > 0 ? 1 : 0);
+            (ArmorColCount() > 0 ? 1 : 0) + (MidColCount() > 0 ? 1 : 0) + (AccColCount() > 0 ? 1 : 0) + (FoodColCount() > 0 ? 1 : 0) + (AmmoColCount() > 0 ? 1 : 0);
 
         /// <summary>Oberkante der zweiten Schnellleiste (unter dem oberen Fenster).</summary>
         private static float QuickTop(float space) => MainRows() > 0 ? MainRows() * space + Pad * 2f + PanelGap : 0f;
@@ -798,8 +806,9 @@ namespace Pscht_QoL
                         case Kind.Trinket: col = mid; row = trinketRow; break;
                         case Kind.Key: col = mid; row = keyRow; break;
                         case Kind.Quick: col = x; row = 0; top = QuickTop(space); break;
-                        case Kind.Shield: col = FoodCol(); row = FoodOn ? FoodCount : 0; break;
+                        case Kind.Shield: if (AccOn) { col = AccCol(); row = AccCount; } else { col = FoodCol(); row = FoodOn ? FoodCount : 0; } break;
                         case Kind.Ammo: col = AmmoCol(); row = x - AmmoStart; break;
+                        case Kind.Accessory: col = AccCol(); row = x; break;
                         default: col = FoodCol(); row = x - FoodStart; break;
                     }
                     if (holder != null)
@@ -880,7 +889,8 @@ namespace Pscht_QoL
                     string name = kind == Kind.Armor ? ArmorNames[x]
                                 : kind == Kind.Utility ? L.T("Rute /\nIrrlicht", "Wishbone /\nWisp")
                                 : kind == Kind.Belt ? L.T("Gürtel", "Belt") : kind == Kind.Shield ? L.T("Schild", "Shield") : kind == Kind.Key ? L.T("Schlüssel", "Key")
-                                : kind == Kind.Ammo ? L.T("Munition ", "Ammo ") + (x - AmmoStart + 1) : L.T("Schmuck", "Trinket");
+                                : kind == Kind.Ammo ? L.T("Munition ", "Ammo ") + (x - AmmoStart + 1)
+                                : kind == Kind.Accessory ? L.T("Zubehör\n", "Accessory\n") + (x + 1) : L.T("Schmuck", "Trinket");
                     if (labelText != null) labelText.text = name;
                     show = show && inv.GetItemAt(x, pos.y) == null;   // Name nur im leeren Slot
                 }
@@ -959,7 +969,7 @@ namespace Pscht_QoL
             if (!__result || !ExtraSlots.AnyEnabled || __args.Length == 0) return;
             if (__instance is Player p && p == Player.m_localPlayer && __args[0] is ItemDrop.ItemData item)
             {
-                ExtraSlots.PlaceEquipped(p, item);
+                if (AccessorySlots.GearEquipped(p, item)) ExtraSlots.PlaceEquipped(p, item);   // Zubehör/Gürtel im eigenen Slot: nicht verschieben
                 ExtraSlots.AutoShield(p, item);
             }
         }

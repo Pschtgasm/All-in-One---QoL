@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+- New: **3 accessory slots** in the extra slots, between the wishbone/belt/trinket column and the food. Rings, necklaces, spellbooks, earrings and other utility items from magic mods (e.g. Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy) go there with a right-click and work **at the same time**, in addition to wishbone, wisp and belt. Other mods see them as equipped. Switch "Zubehör-Slots: Aktiv" in "20 - Extra slots", takes effect after re-login.
+- Extra slots: the shield slot now sits below the accessory slots (below the food when they are off).
+
 ## 2.0.7
 - Mod page: Discord link at the very top.
 

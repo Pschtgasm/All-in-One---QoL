@@ -34,7 +34,7 @@
 **Chest labels** – text and item picture right on the chest.
 ![Chest labels](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_labels.jpg)
 
-**Extra slots** – armor, belt, food (Ctrl+Y/X/C), ammo, shield and a second hotbar (Alt+1 … 8).
+**Extra slots** – armor, belt, **3 accessory slots** for rings, necklaces, spellbooks and earrings from other mods, food (Ctrl+Y/X/C), ammo, shield and a second hotbar (Alt+1 … 8).
 ![Extra slots and second hotbar](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/extra_slots.jpg)
 
 ## Features
@@ -58,7 +58,7 @@
 | **Smart chests** | Items move to the chest that already holds the same item or group · hold **LAlt** = store normally |
 | **Timers** | Time left on plants, fermenter, beehive, taming, love, pregnancy, growing up |
 | **Day, night and clock** | Length of day and night · clock at the top with day number, Valheim time and real time |
-| **Extra slots** | **4 armor slots**, wishbone/wisp, **belt** (works in addition!), trinket, **key slot** (swamp crypt key and other door keys), **3 food slots** (eat with **Ctrl+Y / X / C**), **3 ammo slots** (with no ammo selected, the top slot is used first), **shield slot** (shield is equipped with one-handed weapons) · **second hotbar** with 8 slots (**Alt+1 … Alt+8**) · after death everything goes back into its slots |
+| **Extra slots** | **4 armor slots**, wishbone/wisp, **belt** (works in addition!), trinket, **3 accessory slots** (rings, necklaces, spellbooks, earrings … from magic mods like Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – they all work at the same time, in addition to wishbone and belt), **key slot** (swamp crypt key and other door keys), **3 food slots** (eat with **Ctrl+Y / X / C**), **3 ammo slots** (with no ammo selected, the top slot is used first), **shield slot** (shield is equipped with one-handed weapons) · **second hotbar** with 8 slots (**Alt+1 … Alt+8**) · after death everything goes back into its slots |
 | **Radar** | Dungeon entrances, villages, ruins, tar pits, runestones, shipwrecks, ores, bushes … as pins on the map · window with **F7** |
 | **Inventory helpers** | **Favorites**: middle-click an item – used items are refilled from chests nearby · **compare** weapons, shields and armor in the tooltip · keep weapons in hand at stations · **colored durability bar** |
 | **Trophies** | Trophy drop chance for all monsters: Vanilla or 0–100 % |
@@ -116,7 +116,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.0.7 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.1.0 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -155,7 +155,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 **Kisten beschriften** – Text und Item-Bild direkt auf der Kiste.
 ![Kisten-Schilder](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/chest_labels.jpg)
 
-**Extra-Slots** – Rüstung, Gürtel, Essen (Strg+Y/X/C), Munition, Schild und eine zweite Schnellleiste (Alt+1 … 8).
+**Extra-Slots** – Rüstung, Gürtel, **3 Zubehör-Slots** für Ringe, Halsketten, Zauberbücher und Ohrringe aus anderen Mods, Essen (Strg+Y/X/C), Munition, Schild und eine zweite Schnellleiste (Alt+1 … 8).
 ![Extra-Slots und zweite Schnellleiste](https://raw.githubusercontent.com/Pschtgasm/All-in-One---QoL/main/docs/images/extra_slots.jpg)
 
 ## Funktionen
@@ -179,7 +179,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Smarte Kisten** | Items wandern in die Kiste mit dem gleichen Item oder der gleichen Gruppe · **LAlt** halten = normal ablegen |
 | **Timer** | Restzeit bei Pflanzen, Gärbottich, Bienenstock, Zähmen, Liebe, Trächtigkeit, Erwachsen |
 | **Tag, Nacht und Uhr** | Länge von Tag und Nacht · Uhr oben mit Tag-Nummer, Valheim-Zeit und echter Uhrzeit |
-| **Extra-Slots** | **4 Rüstungsslots**, Wünschelrute/Irrlicht, **Gürtel** (wirkt zusätzlich!), Schmuck, **Schlüssel-Slot** (Krypta-Schlüssel aus dem Sumpf und andere Türschlüssel), **3 Essensslots** (essen mit **Strg+Y / X / C**), **3 Munitionsslots** (ohne ausgewählte Munition wird der oberste Slot zuerst benutzt), **Schild-Slot** (Schild wird bei Einhandwaffen angelegt) · **zweite Schnellleiste** mit 8 Slots (**Alt+1 … Alt+8**) · nach dem Tod kommt alles zurück in die Slots |
+| **Extra-Slots** | **4 Rüstungsslots**, Wünschelrute/Irrlicht, **Gürtel** (wirkt zusätzlich!), Schmuck, **3 Zubehör-Slots** (Ringe, Halsketten, Zauberbücher, Ohrringe … aus Magie-Mods wie Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – alle wirken gleichzeitig, zusätzlich zu Wünschelrute und Gürtel), **Schlüssel-Slot** (Krypta-Schlüssel aus dem Sumpf und andere Türschlüssel), **3 Essensslots** (essen mit **Strg+Y / X / C**), **3 Munitionsslots** (ohne ausgewählte Munition wird der oberste Slot zuerst benutzt), **Schild-Slot** (Schild wird bei Einhandwaffen angelegt) · **zweite Schnellleiste** mit 8 Slots (**Alt+1 … Alt+8**) · nach dem Tod kommt alles zurück in die Slots |
 | **Radar** | Dungeon-Eingänge, Dörfer, Ruinen, Teergruben, Runensteine, Schiffswracks, Erze, Büsche … als Pins auf der Karte · Fenster mit **F7** |
 | **Inventar-Hilfen** | **Favoriten**: Mausrad-Klick auf ein Item – Verbrauchtes wird aus Kisten aufgefüllt · **Vergleich** von Waffen, Schilden und Rüstung im Tooltip · Waffen an Stationen in der Hand behalten · **farbige Haltbarkeits-Leiste** |
 | **Trophäen** | Trophäen-Chance aller Monster: Vanilla oder 0–100 % |
@@ -234,7 +234,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.0.7 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.1.0 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 

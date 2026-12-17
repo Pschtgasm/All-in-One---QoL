@@ -255,6 +255,7 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> FoodSlotsEnabled;
         public static ConfigEntry<bool> ShieldSlotEnabled;
         public static ConfigEntry<bool> KeySlotEnabled;
+        public static ConfigEntry<bool> AccessorySlotsEnabled;
         public static ConfigEntry<bool> AmmoSlotsEnabled;
         public static ConfigEntry<KeyboardShortcut> AmmoNextKey;
         public static ConfigEntry<KeyboardShortcut> AmmoPrevKey;
@@ -781,11 +782,13 @@ namespace Pscht_QoL
             FoodSlotsEnabled = c.Bind(s, "Essensslots: Aktiv", true,
                 D("3 Essensslots neben dem Inventar, Essen per Taste. Wirkt nach Neu-Einloggen.", "keine Essensslots"));
             ShieldSlotEnabled = c.Bind(s, "Schild-Slot: Aktiv", true,
-                D("Ein Slot unter dem Essen für einen Schild. Nimmst du eine Einhandwaffe, wird dieser Schild automatisch angelegt (wenn die linke Hand frei ist). Bei Zweihandwaffen und Bögen legt Valheim ihn ab, er bleibt im Slot. Legst du einen anderen Schild an, kommt der in den Slot. Wirkt nach Neu-Einloggen.", "kein Schild-Slot, Schild von Hand anlegen"));
+                D("Ein Slot unter den Zubehör-Slots (sind die aus: unter dem Essen) für einen Schild. Nimmst du eine Einhandwaffe, wird dieser Schild automatisch angelegt (wenn die linke Hand frei ist). Bei Zweihandwaffen und Bögen legt Valheim ihn ab, er bleibt im Slot. Legst du einen anderen Schild an, kommt der in den Slot. Wirkt nach Neu-Einloggen.", "kein Schild-Slot, Schild von Hand anlegen"));
             UtilitySlotsEnabled = c.Bind(s, "Hilfsmittel- und Schmuckslot: Aktiv", true,
                 D("2 Slots in der mittleren Spalte: Wünschelrute ODER Irrlicht (normales Hilfsmittel) und Schmuck (Trinket). Angelegtes belegt keinen Inventarplatz. Wirkt nach Neu-Einloggen.", "keine Slots"));
             BeltSlotEnabled = c.Bind(s, "Gürtel-Slot: Aktiv", true,
                 D("Eigener Slot für den Gürtel (Megingiard). Er wirkt dort ZUSÄTZLICH zu Wünschelrute oder Irrlicht – im normalen Spiel geht nur eins davon. Wirkt nach Neu-Einloggen.", "Gürtel teilt sich den Platz mit Wünschelrute/Irrlicht"));
+            AccessorySlotsEnabled = c.Bind(s, "Zubehör-Slots: Aktiv", true,
+                D("3 Slots zwischen Hilfsmitteln und Essen für Zubehör aus anderen Mods: Ringe, Halsketten, Zauberbücher, Ohrringe usw. (z.B. Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy). Sie wirken dort ZUSÄTZLICH zu Wünschelrute, Gürtel und Schmuck. Rechtsklick legt erkanntes Zubehör hinein, reinziehen geht mit jedem Hilfsmittel. Es wirkt der Effekt des Items; Sonderfunktionen, die ein Mod nur am normalen Hilfsmittel-Platz prüft, eventuell nicht. Wirkt nach Neu-Einloggen.", "Zubehör belegt den einen Hilfsmittel-Platz"));
             KeySlotEnabled = c.Bind(s, "Schlüssel-Slot: Aktiv", true,
                 D("Ein Slot unter dem Schmuck für Schlüssel (z.B. Krypta-Schlüssel aus dem Sumpf). Türen öffnen sich wie gewohnt, der Schlüssel belegt aber keinen Inventarplatz. Aufgehobene Schlüssel wandern von selbst hinein. Erkennt alle Schlüssel, die eine Tür braucht – auch aus anderen Mods. Wirkt nach Neu-Einloggen.", "kein Schlüssel-Slot"));
             AmmoSlotsEnabled = c.Bind(s, "Munitionsslots: Aktiv", true,
