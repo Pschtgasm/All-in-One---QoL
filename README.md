@@ -116,13 +116,13 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.1.1 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.1.2 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
 - [Viking's Feast](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/) – new dishes, meads, animal feed and a Runic Cauldron that grows with your journey.
 - [Viking's Starlevel](https://thunderstore.io/c/valheim/p/Pscht/Vikings_Starlevel/) – enemies with up to 10 stars and 16 elite affixes, 5 difficulty presets.
-- All Team Pscht mods: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/) · source and support: [github.com/Pschtgasm](https://github.com/Pschtgasm)
+- All Team Pscht mods: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/)
 - 💬 **Discord – Valheim Mods - Team Pscht:** questions, problems, wishes and previews of new content: [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ)
 
 ---
@@ -234,35 +234,29 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.1.1 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.1.2 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 
 - [Viking's Feast](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/) – neue Gerichte, Mets, Tierfutter und ein Runenkessel, der mit deiner Reise wächst.
 - [Viking's Starlevel](https://thunderstore.io/c/valheim/p/Pscht/Vikings_Starlevel/) – Gegner mit bis zu 10 Sternen und 16 Elite-Eigenschaften, 5 Schwierigkeitsstufen.
-- Alle Mods von Team Pscht: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/) · Quellcode und Support: [github.com/Pschtgasm](https://github.com/Pschtgasm)
+- Alle Mods von Team Pscht: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/)
 - 💬 **Discord – Valheim Mods - Team Pscht:** Fragen, Probleme, Wünsche und Vorschaubilder neuer Inhalte: [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ)
 
 ---
 
 ## 🛠️ Support
 
-💬 **Discord:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – quick help, ideas and previews / schnelle Hilfe, Ideen und Vorschaubilder.
+💬 **Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ)
 
 ### English
 
-1. Select **Report a bug** or **Suggest an idea** below.
-2. Give the issue a short title, for example `[Bug] Chest sign does not show the picture`.
-3. For a bug, include the Valheim and All in One QoL versions and the steps to reproduce it. Your `BepInEx/LogOutput.log` helps a lot.
+1. Join our [Discord](https://discord.gg/USv6carPmZ) and post your bug or idea there.
+2. For a bug, include the Valheim and All in One QoL versions and the steps to reproduce it. Your `BepInEx/LogOutput.log` helps a lot.
 
 ### Deutsch
 
-1. Klicke unten auf **Bug melden** oder **Idee vorschlagen**.
-2. Gib dem Ticket einen kurzen Titel, zum Beispiel `[Bug] Schild auf der Kiste zeigt kein Bild`.
-3. Gib bei einem Bug die Versionen von Valheim und All in One QoL an, dazu die Schritte, mit denen der Fehler auftritt. Sehr hilfreich ist die Datei `BepInEx/LogOutput.log`.
-
-| Tickets / Issues | Bug melden / Report a bug | Idee vorschlagen / Suggest an idea | Changelog |
-| --- | --- | --- | --- |
-| [Tickets ansehen / View issues](https://github.com/Pschtgasm/All-in-One---QoL/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/All-in-One---QoL/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/All-in-One---QoL/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/All-in-One---QoL/blob/main/CHANGELOG.md) |
+1. Komm auf unseren [Discord](https://discord.gg/USv6carPmZ) und schreib dort deinen Bug oder deine Idee.
+2. Gib bei einem Bug die Versionen von Valheim und All in One QoL an, dazu die Schritte, mit denen der Fehler auftritt. Sehr hilfreich ist die Datei `BepInEx/LogOutput.log`.
 
 [All in One QoL auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/AllInOne_QoL/)

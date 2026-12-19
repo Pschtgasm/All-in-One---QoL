@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.2
+- Mod page: the website link and the support section now lead to our Discord instead of GitHub.
+
 ## 2.1.1
 - Fix: armor in the first three armor slots (helmet, chest, legs) was taken off on every login since 2.1.0.
 - Fix: after dying several times in a row, items from the older tombstones now also go back into their extra slots.
