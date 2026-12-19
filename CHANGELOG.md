@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.3
+- Fix: with "Kein Rauch" (no smoke) on, fires kept going out and coming back on every few seconds. They now stay lit. Smelters and kilns use the same smoke check and no longer pause because of it.
+
 ## 2.1.2
 - Mod page: the website link and the support section now lead to our Discord instead of GitHub.
 

@@ -70,6 +70,19 @@ namespace Pscht_QoL
         private static bool Prefix() => !Cfg.NoSmoke.Value;
     }
 
+    /// <summary>Ohne Rauch kann auch kein Rauchabzug verstopft sein. Sonst meldet Valheim nach 4 s ohne neuen Rauch "blockiert":
+    /// Feuer gehen aus und ein paar Sekunden später wieder an, Schmelzöfen/Köhler setzen aus.</summary>
+    [HarmonyPatch(typeof(SmokeSpawner), nameof(SmokeSpawner.IsBlocked))]
+    internal static class SmokeSpawner_IsBlocked_NoSmoke
+    {
+        private static bool Prefix(ref bool __result)
+        {
+            if (!Cfg.NoSmoke.Value) return true;
+            __result = false;
+            return false;
+        }
+    }
+
     // ===================== Ballisten =====================
 
     [HarmonyPatch(typeof(Turret), "Awake")]
