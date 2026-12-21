@@ -10,7 +10,7 @@ namespace Pscht_QoL
     {
         public const string Guid = "pscht.allinoneqol";
         public const string ModName = "All in One QoL";
-        public const string Version = "2.1.3";
+        public const string Version = "2.2.0";
         /// <summary>Konfig-Datei vor 1.0 (BepInEx\config\pscht.qol.cfg) – wird beim ersten Start übernommen.</summary>
         internal const string OldGuid = "pscht.qol";
 
@@ -121,6 +121,8 @@ namespace Pscht_QoL
             catch (Exception e) { Logger.LogWarning("Pause: " + e.Message); }
             try { InventoryHelpers.HandleInput(); InventoryHelpers.Tick(); }
             catch (Exception e) { Logger.LogWarning("Favoriten: " + e.Message); }
+            try { ShoppingList.HandleInput(); ShoppingList.Tick(); PickupFilter.HandleInput(); }
+            catch (Exception e) { Logger.LogWarning("Einkaufsliste/Aufheben-Filter: " + e.Message); }
             try { CustomSkills.Tick(); }
             catch (Exception e) { Logger.LogWarning("Skills: " + e.Message); }
             try { SkillBonus.HandleInput(); }
@@ -135,6 +137,8 @@ namespace Pscht_QoL
             catch (Exception e) { Logger.LogWarning("Uhr: " + e.Message); }
             try { Radar.OnGUI(); }
             catch (Exception e) { Logger.LogWarning("Radar: " + e.Message); }
+            try { ShoppingList.OnGUI(); }
+            catch (Exception e) { Logger.LogWarning("Einkaufsliste: " + e.Message); }
             try { PauseSync.OnGUI(); }
             catch (Exception e) { Logger.LogWarning("Pause: " + e.Message); }
             try { CultivatorGrid.OnGUI(); }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0
+- New: **Shopping list [B]**. Select a recipe (craft or upgrade) or, with the hammer, a building piece and press B. A list at the right edge below the minimap shows every material you still need as "have/need" (green = enough, yellow = some, red = none), chests nearby included. B again = one more, **Shift+B** removes it (with nothing selected: clears the list). Crafted and built things leave the list on their own. Saved per character. Settings in "23 - Inventory helpers" (key, left or right, size).
+- New: **Pickup filter [U]**. Point at an item in the inventory or on the ground and press U: it is no longer picked up automatically (E still picks it up). U again on it = picked up again, U with no item in view = filter off/on. Marked items show a hint in the tooltip. Settings in "23 - Inventory helpers".
+- Ballistas: stray bolts now fly through players and tamed animals instead of hurting them, tames are also safe when a trophy target is set. Enemy ballistas (e.g. in Ashlands fortresses) shoot at players again as in vanilla.
+
 ## 2.1.3
 - Fix: with "Kein Rauch" (no smoke) on, fires kept going out and coming back on every few seconds. They now stay lit. Smelters and kilns use the same smoke check and no longer pause because of it.
 

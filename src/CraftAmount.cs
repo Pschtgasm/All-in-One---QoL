@@ -45,10 +45,10 @@ namespace Pscht_QoL
 
         private static bool AtStation(Player p) => p != null && p.GetCurrentCraftingStation() != null;
 
-        private static object SelectedPair(InventoryGui gui) => Selected != null ? Selected.GetValue(gui) : null;
+        internal static object SelectedPair(InventoryGui gui) => Selected != null ? Selected.GetValue(gui) : null;
 
-        private static Recipe RecipeOf(object pair) => pair?.GetType().GetProperty("Recipe")?.GetValue(pair, null) as Recipe;
-        private static ItemDrop.ItemData DataOf(object pair) => pair?.GetType().GetProperty("ItemData")?.GetValue(pair, null) as ItemDrop.ItemData;
+        internal static Recipe RecipeOf(object pair) => pair?.GetType().GetProperty("Recipe")?.GetValue(pair, null) as Recipe;
+        internal static ItemDrop.ItemData DataOf(object pair) => pair?.GetType().GetProperty("ItemData")?.GetValue(pair, null) as ItemDrop.ItemData;
 
         /// <summary>Wie oft kann der Spieler das Rezept (neu, Stufe 1) herstellen? -1 = kein Material nötig.</summary>
         internal static int Craftable(Player p, Recipe r)

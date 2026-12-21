@@ -50,7 +50,7 @@
 | **Fires** | No fuel needed (campfires, braziers, all other fires – each on its own) · no smoke |
 | **Building** | No rain/water damage · bigger workbench range · no roof needed · auto repair gear and buildings at the workbench · build in dungeons · protect the ground around portals · **move furniture, full chests and stations [N]** |
 | **Skills** | XP factor for every skill · own skills **Exploring** (map reveal radius grows), **Sailing** (faster ship) and **Taming** (stronger tames) |
-| **Comfort** | **Pause in multiplayer** when everyone is in the Esc menu · **craft amount** (craft several at once) and **×N** behind each recipe · **recipe groups** and **sort buttons** (health, stamina, eitr / damage, armor, block) at cooking and crafting stations · no mist · auto-closing doors · ballistas ignore players and tames · keep weapons while swimming · remove carts and ships with the hammer |
+| **Comfort** | **Pause in multiplayer** when everyone is in the Esc menu · **craft amount** (craft several at once) and **×N** behind each recipe · **recipe groups** and **sort buttons** (health, stamina, eitr / damage, armor, block) at cooking and crafting stations · no mist · auto-closing doors · ballistas don't aim at or hurt players and tames · keep weapons while swimming · remove carts and ships with the hammer |
 | **Mass harvest** | Harvest all plants of the same kind nearby, beehives too |
 | **Chests** | Size per chest type · **label [K]** with a **sign on the chest** (text and item picture) · sign side **[L]** · picture **[G]** · **chest search [J]** · **contents shown on hover** · **quick stack [P]** · **sort [O]** · **delete item [Del]** · hotbar protection |
 | **Workbench extensions** | Extensions may stand farther away and right next to each other |
@@ -60,7 +60,7 @@
 | **Day, night and clock** | Length of day and night · clock at the top with day number, Valheim time and real time |
 | **Extra slots** | **4 armor slots**, wishbone/wisp, **belt** (works in addition!), trinket, **3 accessory slots** (rings, necklaces, spellbooks, earrings … from magic mods like Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – they all work at the same time, in addition to wishbone and belt), **key slot** (swamp crypt key and other door keys), **3 food slots** (eat with **Ctrl+Y / X / C**), **3 ammo slots** (with no ammo selected, the top slot is used first), **shield slot** (shield is equipped with one-handed weapons, not with staffs) · **second hotbar** with 8 slots (**Alt+1 … Alt+8**) · after death everything goes back into its slots |
 | **Radar** | Dungeon entrances, villages, ruins, tar pits, runestones, shipwrecks, ores, bushes … as pins on the map · window with **F7** |
-| **Inventory helpers** | **Favorites**: middle-click an item – used items are refilled from chests nearby · **compare** weapons, shields and armor in the tooltip · keep weapons in hand at stations · **colored durability bar** |
+| **Inventory helpers** | **Favorites**: middle-click an item – used items are refilled from chests nearby · **compare** weapons, shields and armor in the tooltip · keep weapons in hand at stations · **colored durability bar** · **shopping list [B]**: pin a recipe or piece, missing materials at the screen edge (chests counted) · **pickup filter [U]**: chosen items are no longer picked up automatically |
 | **Trophies** | Trophy drop chance for all monsters: Vanilla or 0–100 % |
 | **Death** | Skill loss factor · keep equipped gear · optionally keep both hotbars, food (also the food slots) or the whole inventory (no tombstone) |
 | **Sea serpents** | Spawn chance in % (0 = never, 5 = normal, 100 = always), max number, optionally also by day and in any weather |
@@ -90,6 +90,8 @@
 | **Alt+1 … Alt+8** | Use an item from the second hotbar |
 | **Ctrl+Y / X / C** | Eat from food slot 1 / 2 / 3 |
 | **Middle click** in inventory | Mark / unmark an item as favorite |
+| **B** / **Shift+B** | Put the selected recipe or building piece on the shopping list / remove it |
+| **U** | Point at an item: no longer pick it up automatically (again = undo); no item: pickup filter off / on |
 | **Ctrl+T** | Mining explosion on / off (skill bonus Pickaxes) |
 
 ## Installation
@@ -116,7 +118,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.1.3 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.2.0 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -171,7 +173,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Feuer** | Kein Brennstoff nötig (Lagerfeuer, Kohlebecken, alle anderen Feuer – jeweils einzeln) · kein Rauch |
 | **Bauen** | Kein Regen-/Wasserschaden · größere Werkbank-Reichweite · kein Dach nötig · Ausrüstung und Gebäude an der Werkbank reparieren · Bauen in Dungeons · Boden um Portale schützen · **Möbel, volle Kisten und Stationen verschieben [N]** |
 | **Skills** | XP-Faktor für jeden Skill · eigene Skills **Erkunden** (Karten-Radius wächst), **Segeln** (schnelleres Schiff) und **Zähmen** (stärkere Tiere) |
-| **Komfort** | **Pause im Mehrspieler**, wenn alle im Esc-Menü sind · **Anzahl-Feld** (mehrere auf einmal herstellen) und **×N** hinter jedem Rezept · **Rezept-Gruppen** und **Sortier-Knöpfe** (Gesundheit, Ausdauer, Eitr / Schaden, Rüstung, Blocken) · kein Nebel · Türen schließen von selbst · Ballisten ignorieren Spieler und Tiere · Waffen beim Schwimmen behalten · Karren und Schiffe mit dem Hammer abbauen |
+| **Komfort** | **Pause im Mehrspieler**, wenn alle im Esc-Menü sind · **Anzahl-Feld** (mehrere auf einmal herstellen) und **×N** hinter jedem Rezept · **Rezept-Gruppen** und **Sortier-Knöpfe** (Gesundheit, Ausdauer, Eitr / Schaden, Rüstung, Blocken) · kein Nebel · Türen schließen von selbst · Ballisten zielen nicht auf Spieler und Tiere und verletzen sie nicht · Waffen beim Schwimmen behalten · Karren und Schiffe mit dem Hammer abbauen |
 | **Massenernte** | Gleiche Pflanzen in der Nähe mit ernten, Bienenstöcke auch |
 | **Kisten** | Größe je Kistenart · **beschriften [K]** mit **Schild auf der Kiste** (Text und Item-Bild) · Schild-Seite **[L]** · Bild **[G]** · **Kisten-Suche [J]** · **Inhalt beim Draufschauen** · **Quick Stack [P]** · **Sortieren [O]** · **Item löschen [Entf]** · Hotbar-Schutz |
 | **Werkbank-Erweiterungen** | Erweiterungen dürfen weiter weg und direkt nebeneinander stehen |
@@ -181,7 +183,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Tag, Nacht und Uhr** | Länge von Tag und Nacht · Uhr oben mit Tag-Nummer, Valheim-Zeit und echter Uhrzeit |
 | **Extra-Slots** | **4 Rüstungsslots**, Wünschelrute/Irrlicht, **Gürtel** (wirkt zusätzlich!), Schmuck, **3 Zubehör-Slots** (Ringe, Halsketten, Zauberbücher, Ohrringe … aus Magie-Mods wie Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – alle wirken gleichzeitig, zusätzlich zu Wünschelrute und Gürtel), **Schlüssel-Slot** (Krypta-Schlüssel aus dem Sumpf und andere Türschlüssel), **3 Essensslots** (essen mit **Strg+Y / X / C**), **3 Munitionsslots** (ohne ausgewählte Munition wird der oberste Slot zuerst benutzt), **Schild-Slot** (Schild wird bei Einhandwaffen angelegt, nicht bei Stäben) · **zweite Schnellleiste** mit 8 Slots (**Alt+1 … Alt+8**) · nach dem Tod kommt alles zurück in die Slots |
 | **Radar** | Dungeon-Eingänge, Dörfer, Ruinen, Teergruben, Runensteine, Schiffswracks, Erze, Büsche … als Pins auf der Karte · Fenster mit **F7** |
-| **Inventar-Hilfen** | **Favoriten**: Mausrad-Klick auf ein Item – Verbrauchtes wird aus Kisten aufgefüllt · **Vergleich** von Waffen, Schilden und Rüstung im Tooltip · Waffen an Stationen in der Hand behalten · **farbige Haltbarkeits-Leiste** |
+| **Inventar-Hilfen** | **Favoriten**: Mausrad-Klick auf ein Item – Verbrauchtes wird aus Kisten aufgefüllt · **Vergleich** von Waffen, Schilden und Rüstung im Tooltip · Waffen an Stationen in der Hand behalten · **farbige Haltbarkeits-Leiste** · **Einkaufsliste [B]**: Rezept oder Bauteil merken, fehlendes Material am Bildschirmrand (Kisten mitgezählt) · **Aufheben-Filter [U]**: ausgewählte Items werden nicht mehr automatisch aufgehoben |
 | **Trophäen** | Trophäen-Chance aller Monster: Vanilla oder 0–100 % |
 | **Tod** | Skill-Verlust-Faktor · angelegte Ausrüstung behalten · auf Wunsch beide Schnellleisten, Essen (auch die Essensslots) oder das ganze Inventar behalten (kein Grabstein) |
 | **Seeschlangen** | Spawn-Chance in % (0 = nie, 5 = normal, 100 = immer), Höchstzahl, auf Wunsch auch tagsüber und bei jedem Wetter |
@@ -211,6 +213,8 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Alt+1 … Alt+8** | Item aus der zweiten Schnellleiste benutzen |
 | **Strg+Y / X / C** | Essen aus Essensslot 1 / 2 / 3 |
 | **Mausrad-Klick** im Inventar | Item als Favorit markieren / entfernen |
+| **B** / **Shift+B** | Gewähltes Rezept oder Bauteil auf die Einkaufsliste setzen / entfernen |
+| **U** | Auf ein Item zeigen: nicht mehr automatisch aufheben (nochmal = zurück); ohne Item: Aufheben-Filter aus / an |
 | **Strg+T** | Abbau-Explosion an / aus (Skill-Bonus Spitzhacken) |
 
 ## Installation
@@ -234,7 +238,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.1.3 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.2.0 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 

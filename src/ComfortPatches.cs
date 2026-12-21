@@ -90,8 +90,40 @@ namespace Pscht_QoL
     {
         private static void Postfix(Turret __instance)
         {
-            if (Cfg.BallistaIgnorePlayers.Value) Util.SetField(__instance, "m_targetPlayers", false);
-            if (Cfg.BallistaIgnoreTames.Value) Util.SetField(__instance, "m_targetTamed", false);
+            // Feindliche Ballisten (zielen nicht auf Gegner) bleiben wie in Valheim
+            if (!__instance.m_targetEnemies) return;
+            if (Cfg.BallistaIgnorePlayers.Value) __instance.m_targetPlayers = false;
+            if (Cfg.BallistaIgnoreTames.Value)
+            {
+                __instance.m_targetTamed = false;
+                __instance.m_targetTamedConfig = false;   // gilt, wenn per Trophäe ein Ziel eingestellt ist
+            }
+        }
+    }
+
+    /// <summary>Markiert Bolzen aus eigenen Ballisten.</summary>
+    internal class FriendlyBolt : MonoBehaviour { }
+
+    [HarmonyPatch(typeof(Turret), nameof(Turret.ShootProjectile))]
+    internal static class Turret_ShootProjectile_Mark
+    {
+        private static void Postfix(Turret __instance)
+        {
+            if (!__instance.m_targetEnemies) return;
+            var bolt = Util.GetField(__instance, "m_lastProjectile") as GameObject;
+            if (bolt != null) bolt.AddComponent<FriendlyBolt>();
+        }
+    }
+
+    /// <summary>Verirrte Bolzen fliegen durch Spieler und gezähmte Tiere hindurch, statt sie zu verletzen.</summary>
+    [HarmonyPatch(typeof(Projectile), "IsValidTarget")]
+    internal static class Projectile_IsValidTarget_Ballista
+    {
+        private static void Postfix(Projectile __instance, object[] __args, ref bool __result)
+        {
+            if (!__result || !(__args[0] is Character c) || c == null) return;
+            bool safe = c.IsPlayer() ? Cfg.BallistaIgnorePlayers.Value : Cfg.BallistaIgnoreTames.Value && c.IsTamed();
+            if (safe && __instance.GetComponent<FriendlyBolt>() != null) __result = false;
         }
     }
 

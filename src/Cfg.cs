@@ -297,6 +297,16 @@ namespace Pscht_QoL
         public static ConfigEntry<bool> KeepWeaponsAtStation;
         public static ConfigEntry<bool> TooltipCompare;
         public static ConfigEntry<bool> DurabilityColors;
+        public static ConfigEntry<bool> ShopEnabled;
+        public static ConfigEntry<KeyboardShortcut> ShopKey;
+        public static ConfigEntry<KeyboardShortcut> ShopRemoveKey;
+        public static ConfigEntry<bool> ShopLeft;
+        public static ConfigEntry<float> ShopScale;
+        public static ConfigEntry<bool> PickupFilterEnabled;
+        public static ConfigEntry<KeyboardShortcut> PickupFilterKey;
+        // im Spiel eingestellt (Taste), liegt in der .local.txt
+        public static readonly Stored<string> PickupFilterItems = new Stored<string>("Aufheben.Liste", "");
+        public static readonly Stored<bool> PickupFilterOn = new Stored<bool>("Aufheben.FilterAn", true);
 
         // ---------- 22 Erkunden ----------
         public static ConfigEntry<bool> ExploreEnabled;
@@ -671,8 +681,8 @@ namespace Pscht_QoL
                 D("Gruppen und Sortier-Knöpfe an allen übrigen Stationen, die Waffen, Rüstung oder Werkzeuge herstellen (z.B. aus anderen Mods).", "aus"));
             AutoCloseDoors = c.Bind(s, "Türen: Schließen automatisch", true,
                 D("Türen gehen 2 Sekunden, nachdem niemand mehr in der Nähe (5 m) ist, von selbst zu.", "bleiben offen"));
-            BallistaIgnorePlayers = c.Bind(s, "Ballisten ignorieren Spieler", true, D("", "können Spieler treffen"));
-            BallistaIgnoreTames = c.Bind(s, "Ballisten ignorieren gezähmte Tiere", true, D("", "schießen auf zahme Tiere"));
+            BallistaIgnorePlayers = c.Bind(s, "Ballisten ignorieren Spieler", true, D("Deine Ballisten zielen nicht auf Spieler, und verirrte Bolzen verletzen sie nicht. Feindliche Ballisten schießen weiter.", "können Spieler treffen"));
+            BallistaIgnoreTames = c.Bind(s, "Ballisten ignorieren gezähmte Tiere", true, D("Deine Ballisten zielen nicht auf gezähmte Tiere, und verirrte Bolzen verletzen sie nicht.", "schießen auf zahme Tiere"));
             KeepEquipmentSwimming = c.Bind(s, "Ausrüstung beim Schwimmen behalten", true, D("Waffe und Schild werden beim Schwimmen nicht weggesteckt.", "werden weggesteckt"));
 
             // =====================================================================
@@ -838,6 +848,20 @@ namespace Pscht_QoL
                 D("An Werkbank, Schmiede, Kessel usw. steckt Valheim Waffe und Schild weg. Mit true bleiben sie in der Hand.", "Waffen werden weggesteckt"));
             DurabilityColors = c.Bind(s, "Haltbarkeit: Farbige Leiste", true,
                 D("Die Haltbarkeits-Leiste unter Waffen, Werkzeugen und Rüstung (Inventar und Schnellleiste) färbt sich von Grün (neu) über Gelb bis Rot (fast kaputt).", "Leiste immer gleiche Farbe"));
+            ShopEnabled = c.Bind(s, "Einkaufsliste: Aktiv", true,
+                D("Rezept (Herstellen oder Aufwerten) oder Bauteil (Hammer) auswählen und Taste drücken: Es kommt auf die Einkaufsliste. Am Bildschirmrand steht, wie viel Material du hast und brauchst, mit Kisten in der Nähe (wenn „Material aus Kisten“ an ist). Nochmal drücken = eins mehr. Hergestelltes und Gebautes verschwindet von selbst.", "keine Einkaufsliste"));
+            ShopKey = c.Bind(s, "Einkaufsliste: Taste", new KeyboardShortcut(KeyCode.B),
+                D("Setzt das gewählte Rezept oder Bauteil auf die Einkaufsliste.", "–"));
+            ShopRemoveKey = c.Bind(s, "Einkaufsliste: Taste entfernen", new KeyboardShortcut(KeyCode.B, KeyCode.LeftShift),
+                D("Nimmt das gewählte Rezept oder Bauteil von der Einkaufsliste. Ist nichts ausgewählt, wird die ganze Liste geleert.", "–"));
+            ShopLeft = c.Bind(s, "Einkaufsliste: Links anzeigen", false,
+                D("Aus = rechts unter der Minikarte, an = am linken Bildschirmrand.", "–"));
+            ShopScale = c.Bind(s, "Einkaufsliste: Größe (%)", 100f,
+                D("Größe der Einkaufsliste.", "–", F(50f, 200f)));
+            PickupFilterEnabled = c.Bind(s, "Aufheben-Filter: Aktiv", true,
+                D("Markierte Items werden nicht mehr automatisch aufgehoben, mit E geht es weiter. Taste drücken, während du im Inventar oder am Boden auf ein Item zeigst = markieren oder wieder aufheben. Ohne Item im Blick schaltet die Taste den Filter aus und wieder an.", "alles wird automatisch aufgehoben"));
+            PickupFilterKey = c.Bind(s, "Aufheben-Filter: Taste", new KeyboardShortcut(KeyCode.U),
+                D("Markiert das Item, auf das du zeigst, oder schaltet den Filter aus und an.", "–"));
 
             // =====================================================================
             s = ExploreSection;

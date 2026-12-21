@@ -329,6 +329,18 @@ namespace Pscht_QoL
             // 2.0.8
             ["3 Slots zwischen Hilfsmitteln und Essen für Zubehör aus anderen Mods: Ringe, Halsketten, Zauberbücher, Ohrringe usw. (z.B. Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy). Sie wirken dort ZUSÄTZLICH zu Wünschelrute, Gürtel und Schmuck. Rechtsklick legt erkanntes Zubehör hinein, reinziehen geht mit jedem Hilfsmittel. Es wirkt der Effekt des Items; Sonderfunktionen, die ein Mod nur am normalen Hilfsmittel-Platz prüft, eventuell nicht. Wirkt nach Neu-Einloggen."] = "3 slots between utility items and food for accessories from other mods: rings, necklaces, spellbooks, earrings etc. (e.g. Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy). They work there IN ADDITION to wishbone, belt and trinket. Right-click puts recognized accessories in, dragging in works with any utility item. The item's effect applies; special features a mod only checks in the normal utility spot may not. Takes effect after re-login.",
             ["Zubehör belegt den einen Hilfsmittel-Platz"] = "accessories use the single utility spot",
+            // 2.2.0: Einkaufsliste, Aufheben-Filter
+            ["Deine Ballisten zielen nicht auf Spieler, und verirrte Bolzen verletzen sie nicht. Feindliche Ballisten schießen weiter."] = "Your ballistas don't aim at players, and stray bolts don't hurt them. Enemy ballistas still shoot.",
+            ["Deine Ballisten zielen nicht auf gezähmte Tiere, und verirrte Bolzen verletzen sie nicht."] = "Your ballistas don't aim at tamed animals, and stray bolts don't hurt them.",
+            ["Rezept (Herstellen oder Aufwerten) oder Bauteil (Hammer) auswählen und Taste drücken: Es kommt auf die Einkaufsliste. Am Bildschirmrand steht, wie viel Material du hast und brauchst, mit Kisten in der Nähe (wenn „Material aus Kisten“ an ist). Nochmal drücken = eins mehr. Hergestelltes und Gebautes verschwindet von selbst."] = "Shopping list: select a recipe (craft or upgrade) or a piece (hammer) and press the key to put it on the list. The edge of the screen shows how much material you have and need, including chests nearby (if crafting from containers is on). Press again = one more. Crafted and built things disappear on their own.",
+            ["keine Einkaufsliste"] = "no shopping list",
+            ["Setzt das gewählte Rezept oder Bauteil auf die Einkaufsliste."] = "Puts the selected recipe or piece on the shopping list.",
+            ["Nimmt das gewählte Rezept oder Bauteil von der Einkaufsliste. Ist nichts ausgewählt, wird die ganze Liste geleert."] = "Takes the selected recipe or piece off the shopping list. If nothing is selected, the whole list is cleared.",
+            ["Aus = rechts unter der Minikarte, an = am linken Bildschirmrand."] = "Off = on the right below the minimap, on = at the left edge of the screen.",
+            ["Größe der Einkaufsliste."] = "Size of the shopping list.",
+            ["Markierte Items werden nicht mehr automatisch aufgehoben, mit E geht es weiter. Taste drücken, während du im Inventar oder am Boden auf ein Item zeigst = markieren oder wieder aufheben. Ohne Item im Blick schaltet die Taste den Filter aus und wieder an."] = "Pickup filter: marked items are no longer picked up automatically, E still works. Press the key while pointing at an item in the inventory or on the ground = mark or pick up again. With no item in view the key turns the filter off and on again.",
+            ["alles wird automatisch aufgehoben"] = "everything is picked up automatically",
+            ["Markiert das Item, auf das du zeigst, oder schaltet den Filter aus und an."] = "Marks the item you point at, or turns the filter off and on.",
         };
     }
 }
