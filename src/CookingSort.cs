@@ -322,7 +322,7 @@ namespace Pscht_QoL
             {
                 var bucket = buckets[g];
                 if (bucket.Count == 0) continue;
-                bool open = !groups || p.Open[g];
+                bool open = !groups || p.Open[g] || RecipeSearch.Active;
                 if (groups)
                 {
                     int gi = g;

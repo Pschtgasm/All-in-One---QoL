@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+- New: **Recipe search [Ctrl+F]**. A search field above the recipe list at every crafting station, for crafting and upgrading. Type part of a name and only matching recipes stay, the x clears it. While you type, no other keys react. Settings in "23 - Inventory helpers".
+- New: **Gear sets [Ctrl+1 to Ctrl+4]**. **Ctrl+Shift+1 to 4** saves what you are wearing (armor, weapons, shield, utility items, accessories, ammo), **Ctrl+1 to 4** puts it on again at once. Missing items are named in a message, upgraded items are still recognized, and the tooltip shows which set an item belongs to. Saved per character. Settings in "23 - Inventory helpers".
+
 ## 2.2.0
 - New: **Shopping list [B]**. Select a recipe (craft or upgrade) or, with the hammer, a building piece and press B. A list at the right edge below the minimap shows every material you still need as "have/need" (green = enough, yellow = some, red = none), chests nearby included. B again = one more, **Shift+B** removes it (with nothing selected: clears the list). Crafted and built things leave the list on their own. Saved per character. Settings in "23 - Inventory helpers" (key, left or right, size).
 - New: **Pickup filter [U]**. Point at an item in the inventory or on the ground and press U: it is no longer picked up automatically (E still picks it up). U again on it = picked up again, U with no item in view = filter off/on. Marked items show a hint in the tooltip. Settings in "23 - Inventory helpers".

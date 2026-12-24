@@ -341,6 +341,13 @@ namespace Pscht_QoL
             ["Markierte Items werden nicht mehr automatisch aufgehoben, mit E geht es weiter. Taste drücken, während du im Inventar oder am Boden auf ein Item zeigst = markieren oder wieder aufheben. Ohne Item im Blick schaltet die Taste den Filter aus und wieder an."] = "Pickup filter: marked items are no longer picked up automatically, E still works. Press the key while pointing at an item in the inventory or on the ground = mark or pick up again. With no item in view the key turns the filter off and on again.",
             ["alles wird automatisch aufgehoben"] = "everything is picked up automatically",
             ["Markiert das Item, auf das du zeigst, oder schaltet den Filter aus und an."] = "Marks the item you point at, or turns the filter off and on.",
+            // 2.3.0: Rezept-Suche, Ausrüstungs-Sets
+            ["Suchfeld über der Rezeptliste, beim Herstellen und Aufwerten an jeder Station. Ein Teil des Namens reicht."] = "Search field above the recipe list, when crafting and upgrading at every station. Part of the name is enough.",
+            ["kein Suchfeld"] = "no search field",
+            ["Springt bei offenem Inventar in das Suchfeld der Rezepte."] = "With the inventory open: jumps into the recipe search field.",
+            ["Vier Sets aus Rüstung, Waffen, Hilfsmittel, Gürtel und Zubehör, mit einer Taste gewechselt. Speichern: anlegen, was zum Set gehört, dann Shift + Set-Taste. Gespeichert wird je Charakter."] = "Gear sets: four sets of armor, weapons, utility item, belt and accessories, switched with one key. To save: equip what belongs to the set, then press Shift + set key. Saved per character.",
+            ["keine Sets"] = "no sets",
+            ["Legt dieses Ausrüstungs-Set an. Mit Shift dazu: speichert, was du gerade trägst, als dieses Set."] = "Equips this gear set. With Shift added: saves what you are wearing as this set.",
         };
     }
 }

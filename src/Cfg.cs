@@ -307,6 +307,10 @@ namespace Pscht_QoL
         // im Spiel eingestellt (Taste), liegt in der .local.txt
         public static readonly Stored<string> PickupFilterItems = new Stored<string>("Aufheben.Liste", "");
         public static readonly Stored<bool> PickupFilterOn = new Stored<bool>("Aufheben.FilterAn", true);
+        public static ConfigEntry<bool> RecipeSearchEnabled;
+        public static ConfigEntry<KeyboardShortcut> RecipeSearchKey;
+        public static ConfigEntry<bool> SetsEnabled;
+        public static readonly ConfigEntry<KeyboardShortcut>[] SetKeys = new ConfigEntry<KeyboardShortcut>[GearSets.Count];
 
         // ---------- 22 Erkunden ----------
         public static ConfigEntry<bool> ExploreEnabled;
@@ -862,6 +866,15 @@ namespace Pscht_QoL
                 D("Markierte Items werden nicht mehr automatisch aufgehoben, mit E geht es weiter. Taste drücken, während du im Inventar oder am Boden auf ein Item zeigst = markieren oder wieder aufheben. Ohne Item im Blick schaltet die Taste den Filter aus und wieder an.", "alles wird automatisch aufgehoben"));
             PickupFilterKey = c.Bind(s, "Aufheben-Filter: Taste", new KeyboardShortcut(KeyCode.U),
                 D("Markiert das Item, auf das du zeigst, oder schaltet den Filter aus und an.", "–"));
+            RecipeSearchEnabled = c.Bind(s, "Rezept-Suche: Aktiv", true,
+                D("Suchfeld über der Rezeptliste, beim Herstellen und Aufwerten an jeder Station. Ein Teil des Namens reicht.", "kein Suchfeld"));
+            RecipeSearchKey = c.Bind(s, "Rezept-Suche: Taste", new KeyboardShortcut(KeyCode.F, KeyCode.LeftControl),
+                D("Springt bei offenem Inventar in das Suchfeld der Rezepte.", "–"));
+            SetsEnabled = c.Bind(s, "Ausrüstungs-Sets: Aktiv", true,
+                D("Vier Sets aus Rüstung, Waffen, Hilfsmittel, Gürtel und Zubehör, mit einer Taste gewechselt. Speichern: anlegen, was zum Set gehört, dann Shift + Set-Taste. Gespeichert wird je Charakter.", "keine Sets"));
+            for (int i = 0; i < GearSets.Count; i++)
+                SetKeys[i] = c.Bind(s, "Ausrüstungs-Sets: Taste Set " + (i + 1), new KeyboardShortcut(KeyCode.Alpha1 + i, KeyCode.LeftControl),
+                    D("Legt dieses Ausrüstungs-Set an. Mit Shift dazu: speichert, was du gerade trägst, als dieses Set.", "–"));
 
             // =====================================================================
             s = ExploreSection;

@@ -60,7 +60,7 @@
 | **Day, night and clock** | Length of day and night · clock at the top with day number, Valheim time and real time |
 | **Extra slots** | **4 armor slots**, wishbone/wisp, **belt** (works in addition!), trinket, **3 accessory slots** (rings, necklaces, spellbooks, earrings … from magic mods like Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – they all work at the same time, in addition to wishbone and belt), **key slot** (swamp crypt key and other door keys), **3 food slots** (eat with **Ctrl+Y / X / C**), **3 ammo slots** (with no ammo selected, the top slot is used first), **shield slot** (shield is equipped with one-handed weapons, not with staffs) · **second hotbar** with 8 slots (**Alt+1 … Alt+8**) · after death everything goes back into its slots |
 | **Radar** | Dungeon entrances, villages, ruins, tar pits, runestones, shipwrecks, ores, bushes … as pins on the map · window with **F7** |
-| **Inventory helpers** | **Favorites**: middle-click an item – used items are refilled from chests nearby · **compare** weapons, shields and armor in the tooltip · keep weapons in hand at stations · **colored durability bar** · **shopping list [B]**: pin a recipe or piece, missing materials at the screen edge (chests counted) · **pickup filter [U]**: chosen items are no longer picked up automatically |
+| **Inventory helpers** | **Favorites**: middle-click an item – used items are refilled from chests nearby · **compare** weapons, shields and armor in the tooltip · keep weapons in hand at stations · **colored durability bar** · **shopping list [B]**: pin a recipe or piece, missing materials at the screen edge (chests counted) · **pickup filter [U]**: chosen items are no longer picked up automatically · **recipe search [Ctrl+F]**: search field above the recipe list · **gear sets [Ctrl+1–4]**: switch armor and weapons with one key |
 | **Trophies** | Trophy drop chance for all monsters: Vanilla or 0–100 % |
 | **Death** | Skill loss factor · keep equipped gear · optionally keep both hotbars, food (also the food slots) or the whole inventory (no tombstone) |
 | **Sea serpents** | Spawn chance in % (0 = never, 5 = normal, 100 = always), max number, optionally also by day and in any weather |
@@ -92,6 +92,8 @@
 | **Middle click** in inventory | Mark / unmark an item as favorite |
 | **B** / **Shift+B** | Put the selected recipe or building piece on the shopping list / remove it |
 | **U** | Point at an item: no longer pick it up automatically (again = undo); no item: pickup filter off / on |
+| **Ctrl+F** | At a crafting station: jump to the recipe search field |
+| **Ctrl+1–4** / **Ctrl+Shift+1–4** | Put on gear set 1–4 / save what you are wearing as set 1–4 |
 | **Ctrl+T** | Mining explosion on / off (skill bonus Pickaxes) |
 
 ## Installation
@@ -118,7 +120,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 
 ## Problems?
 
-`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.2.0 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
+`BepInEx\LogOutput.log` shows at start: `All in One QoL 2.3.0 geladen (X Patches OK, Y fehlgeschlagen)`. If a patch fails, only that feature is off – everything else keeps working.
 
 ## More from Team Pscht
 
@@ -183,7 +185,7 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Tag, Nacht und Uhr** | Länge von Tag und Nacht · Uhr oben mit Tag-Nummer, Valheim-Zeit und echter Uhrzeit |
 | **Extra-Slots** | **4 Rüstungsslots**, Wünschelrute/Irrlicht, **Gürtel** (wirkt zusätzlich!), Schmuck, **3 Zubehör-Slots** (Ringe, Halsketten, Zauberbücher, Ohrringe … aus Magie-Mods wie Wizardry, Jewelcrafting, MagicPlugin, Magic Supremacy – alle wirken gleichzeitig, zusätzlich zu Wünschelrute und Gürtel), **Schlüssel-Slot** (Krypta-Schlüssel aus dem Sumpf und andere Türschlüssel), **3 Essensslots** (essen mit **Strg+Y / X / C**), **3 Munitionsslots** (ohne ausgewählte Munition wird der oberste Slot zuerst benutzt), **Schild-Slot** (Schild wird bei Einhandwaffen angelegt, nicht bei Stäben) · **zweite Schnellleiste** mit 8 Slots (**Alt+1 … Alt+8**) · nach dem Tod kommt alles zurück in die Slots |
 | **Radar** | Dungeon-Eingänge, Dörfer, Ruinen, Teergruben, Runensteine, Schiffswracks, Erze, Büsche … als Pins auf der Karte · Fenster mit **F7** |
-| **Inventar-Hilfen** | **Favoriten**: Mausrad-Klick auf ein Item – Verbrauchtes wird aus Kisten aufgefüllt · **Vergleich** von Waffen, Schilden und Rüstung im Tooltip · Waffen an Stationen in der Hand behalten · **farbige Haltbarkeits-Leiste** · **Einkaufsliste [B]**: Rezept oder Bauteil merken, fehlendes Material am Bildschirmrand (Kisten mitgezählt) · **Aufheben-Filter [U]**: ausgewählte Items werden nicht mehr automatisch aufgehoben |
+| **Inventar-Hilfen** | **Favoriten**: Mausrad-Klick auf ein Item – Verbrauchtes wird aus Kisten aufgefüllt · **Vergleich** von Waffen, Schilden und Rüstung im Tooltip · Waffen an Stationen in der Hand behalten · **farbige Haltbarkeits-Leiste** · **Einkaufsliste [B]**: Rezept oder Bauteil merken, fehlendes Material am Bildschirmrand (Kisten mitgezählt) · **Aufheben-Filter [U]**: ausgewählte Items werden nicht mehr automatisch aufgehoben · **Rezept-Suche [Strg+F]**: Suchfeld über der Rezeptliste · **Ausrüstungs-Sets [Strg+1–4]**: Rüstung und Waffen mit einer Taste wechseln |
 | **Trophäen** | Trophäen-Chance aller Monster: Vanilla oder 0–100 % |
 | **Tod** | Skill-Verlust-Faktor · angelegte Ausrüstung behalten · auf Wunsch beide Schnellleisten, Essen (auch die Essensslots) oder das ganze Inventar behalten (kein Grabstein) |
 | **Seeschlangen** | Spawn-Chance in % (0 = nie, 5 = normal, 100 = immer), Höchstzahl, auf Wunsch auch tagsüber und bei jedem Wetter |
@@ -215,6 +217,8 @@ Marlthon-ValheimQol · xtavim-BetterTames · Alpus-BreedingTweaks · Advize-Plan
 | **Mausrad-Klick** im Inventar | Item als Favorit markieren / entfernen |
 | **B** / **Shift+B** | Gewähltes Rezept oder Bauteil auf die Einkaufsliste setzen / entfernen |
 | **U** | Auf ein Item zeigen: nicht mehr automatisch aufheben (nochmal = zurück); ohne Item: Aufheben-Filter aus / an |
+| **Strg+F** | An der Werkbank: ins Suchfeld für Rezepte springen |
+| **Strg+1–4** / **Strg+Shift+1–4** | Ausrüstungs-Set 1–4 anlegen / Getragenes als Set 1–4 speichern |
 | **Strg+T** | Abbau-Explosion an / aus (Skill-Bonus Spitzhacken) |
 
 ## Installation
@@ -238,7 +242,7 @@ Diese Mods ausschalten, wenn du diesen Mod nutzt: siehe Liste oben unter *Replac
 
 ## Probleme?
 
-`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.2.0 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
+`BepInEx\LogOutput.log` zeigt beim Start: `All in One QoL 2.3.0 geladen (X Patches OK, Y fehlgeschlagen)`. Fällt ein Patch aus, fehlt nur diese Funktion – der Rest läuft weiter.
 
 ## Mehr von Team Pscht
 
